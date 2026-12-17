@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { BadgeCheck, CircleCheck, GraduationCap, Hospital, MapPin, Phone, ScrollText, Trophy } from "lucide-react";
 import { siteConfig } from "@/config/site";
@@ -8,6 +7,7 @@ import { locations } from "@/data/locations";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd, breadcrumbSchema } from "@/lib/jsonld";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { CtaBand } from "@/components/sections/shared/CtaBand";
 
 export const metadata = pageMetadata({
   title: "About Dr B Karthikeya Raman Reddy",
@@ -175,9 +175,14 @@ export default function AboutPage() {
                 </a>
                 <span className="text-muted">({l.phoneLabel})</span>
               </p>
-              <Link href={l.mapsUrl} className="mt-6 self-start font-semibold text-brand underline-offset-4 hover:underline">
+              <a
+                href={l.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 self-start font-semibold text-brand underline-offset-4 hover:underline"
+              >
                 Get directions
-              </Link>
+              </a>
             </li>
           ))}
         </ul>
@@ -243,6 +248,7 @@ export default function AboutPage() {
         </AboutSection>
       )}
 
+      <CtaBand title={`Book a consultation with ${siteConfig.shortName}`} />
     </>
   );
 }

@@ -6,4 +6,3 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export const absoluteUrl = (base: string, path = "/") => `${base}${path.startsWith("/") ? path : `/${path}`}`;

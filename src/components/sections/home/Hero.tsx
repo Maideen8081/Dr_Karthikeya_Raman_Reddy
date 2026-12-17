@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CircleUserRound, ChevronLeft, ChevronRight, GraduationCap } from "lucide-react";
+import { ArrowRight, CalendarCheck, CircleUserRound, ChevronLeft, ChevronRight, GraduationCap } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { CareIcon } from "./CareIcon";
 import { careAreas, homeHero, endoscopySlide } from "@/data/home";
@@ -89,6 +89,9 @@ function DigestiveCare() {
             {homeHero.qualifications}
           </p>
           <div className="mt-8 flex flex-wrap gap-2.5 text-sm font-medium sm:text-base lg:mt-10">
+            <Link href="/contact#appointment" className="rounded-full border border-accent px-3 py-3 sm:px-7">
+              <CalendarCheck /> Book an Appointment
+            </Link>
             <Link href="/about" className="rounded-full border border-accent px-3 py-3 hover:bg-white/10 sm:px-7">
               <CircleUserRound /> View Doctor Profile <ArrowRight size={18} />
             </Link>
@@ -96,7 +99,7 @@ function DigestiveCare() {
         </div>
       </div>
       <Image src={siteConfig.doctor.headerPhoto} alt={siteConfig.name} width={1536} height={1024}
-        priority unoptimized
+        priority quality={90} sizes="(min-width: 1024px) 30vw, 70vw"
         className="relative mt-4 aspect-[880/1024] h-auto w-[70%] max-w-[540px] object-cover object-left contrast-[1.045] lg:absolute lg:bottom-[clamp(-56px,calc(540px_-_35vw),0px)] lg:left-[66%] lg:mt-0 lg:w-[30%] lg:-translate-x-1/2" />
     </>
   );

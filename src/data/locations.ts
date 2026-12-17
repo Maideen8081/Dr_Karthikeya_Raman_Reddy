@@ -49,4 +49,3 @@ export const locations: Location[] = [
   },
 ];
 
-export const getLocation = (id: string) => locations.find((l) => l.id === id);

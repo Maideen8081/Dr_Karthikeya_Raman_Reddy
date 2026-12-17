@@ -7,7 +7,6 @@ export const homeHero = {
   designation: siteConfig.doctor.designation,
   subDesignation: siteConfig.doctor.subDesignation,
   qualifications: siteConfig.doctor.qualifications,
-  description: "Consults at CARE Hospitals, HITEC City and Shreshta Sunrise Hospital, Shamshabad.",
 };
 
 export const endoscopySlide = {
@@ -44,8 +43,8 @@ export const achievements: Achievement[] = [
   {
     id: "endoscopy",
     value: `${procedures.length}`,
-    label: "Endoscopic procedures",
-    detail: "Including ERCP, EUS, POEM and EMR",
+    label: "Specialist procedures",
+    detail: "Including ERCP, EUS, POEM, EMR and manometry",
     icon: "endoscopy",
   },
   { id: "hospitals", value: "2", label: "Hospitals", detail: "CARE Hospitals, HITEC City and Shreshta Sunrise, Shamshabad", icon: "hospitals" },
