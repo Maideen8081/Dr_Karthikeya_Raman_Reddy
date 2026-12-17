@@ -1,0 +1,425 @@
+.symptom-guide {
+  --guide-gold: #ce901d;
+  /* This section keeps the earlier navy, teal and gold; the rest of the site is blue and white. */
+  --color-brand: #192273;
+  --color-brand-soft: #eef1ff;
+  --color-accent: #1accbf;
+  --color-accent-deep: #0b7e76;
+  --color-ink: #0f172a;
+  --color-ink-soft: #334155;
+  padding: 2.5rem 1.6% 3rem;
+  color: var(--color-ink);
+  line-height: 1.4;
+}
+.guide-container { max-width: 1620px; margin: auto; }
+.guide-heading { text-align: center; margin: 0 auto 2rem; max-width: 68%; }
+.type-guide-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  color: var(--color-brand);
+  font-size: clamp(.85rem,1.24vw,1.3rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+}
+.type-guide-eyebrow::before,.type-guide-eyebrow::after,.guide-count::after {
+  content: "";
+  width: 3.5em;
+  height: 2px;
+  background: var(--color-accent);
+}
+.type-guide-heading {
+  font-weight: 700;
+  margin: .55rem 0;
+  font-size: clamp(2rem,3vw,3.3rem);
+  color: var(--color-brand);
+  line-height: 1.14;
+}
+.type-guide-heading em { font-weight: 500; color: var(--color-accent-deep); }
+.guide-heading > p:last-child { font-size: clamp(1rem,1.15vw,1.2rem); }
+.guide-layout {
+  /* Wheel column width in percent, and the gap; the side swap below is worked out from both. */
+  --wheel-col: 35.5;
+  --gap: clamp(1rem,1.5vw,2rem);
+  display: grid;
+  grid-template-columns: calc(var(--wheel-col) * 1%) minmax(0,1fr);
+  align-items: center;
+  gap: var(--gap);
+}
+.guide-select { display: none; }
+.guide-wheel {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  aspect-ratio: 1;
+  margin: auto;
+  container-type: inline-size;
+  border-radius: 50%;
+  box-shadow: 0 18px 44px #19227325;
+}
+.guide-wheel button {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  outline: none;
+  user-select: none;
+}
+.guide-wheel .petal-shape {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 9px 8px #1922731f);
+}
+/* Raised-tile side wall under each petal: pale gold at rest, deep teal under the chosen petal. */
+.guide-wheel .petal-depth { fill: #ecdcb8; stroke: #ecdcb8; }
+.guide-wheel button[aria-pressed=true] .petal-depth { --d: color-mix(in oklab, var(--color-accent-deep) 70%, black); fill: var(--d); stroke: var(--d); }
+.guide-wheel .petal-face {
+  pointer-events: auto;
+  cursor: pointer;
+  stroke: white;
+  fill: white;
+}
+.guide-wheel button[aria-pressed=true] .petal-face {
+  stroke: url(#petal-active);
+  fill: url(#petal-active);
+}
+.guide-wheel button:is(:hover,:focus-visible) > .petal-shape > .petal-depth + path {
+  stroke: var(--guide-gold);
+  stroke-width: 44;
+}
+.type-petal {
+  position: absolute;
+  translate: -50% -50%;
+  width: 23%;
+  display: grid;
+  justify-items: center;
+  gap: 1cqw;
+  font-size: 3.05cqw;
+  line-height: 1.13;
+  font-weight: 750;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  text-align: center;
+}
+.type-petal svg { width: 7.3cqw; height: 7.3cqw; color: var(--color-accent-deep); }
+.guide-wheel [aria-pressed=true] :is(.type-petal,.type-petal svg) { color: white; }
+.guide-centre {
+  position: absolute;
+  inset: 29%;
+  pointer-events: none;
+  border-radius: 50%;
+  border: 2px solid var(--guide-gold);
+}
+.guide-centre img { border-radius: inherit; object-fit: cover; }
+.guide-centre::before {
+  content: "";
+  position: absolute;
+  inset: -6%;
+  border-radius: inherit;
+  background: repeating-conic-gradient(from 20deg, var(--color-accent-deep) 0deg 50deg, transparent 51deg 90deg);
+  mask: radial-gradient(closest-side,transparent 97%,black 98%);
+}
+#symptom-panel {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  grid-template-rows: auto auto auto;
+  gap: 14px;
+  padding: 0 18px 20px;
+  border-radius: 42px;
+  border: 2px solid var(--color-line);
+  background: white;
+  box-shadow: 0 20px 44px #19227321;
+  overflow: hidden;
+  container-type: inline-size;
+}
+#symptom-panel article {
+  grid-area: 1 / 1 / -1 / -1;
+  display: grid;
+  grid-template: subgrid / subgrid;
+  min-width: 0;
+}
+#symptom-panel article[inert] { visibility: hidden; }
+.guide-overview {
+  grid-column: 1 / -1;
+  position: relative;
+  margin-inline: -18px;
+  min-height: 235px;
+}
+.guide-photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 44%;
+  overflow: hidden;
+  border-top-left-radius: 45% 90%;
+  border-left: 6px solid var(--guide-gold);
+  mask-image: linear-gradient(to bottom, black 15%, transparent 45%), linear-gradient(90deg, transparent 12%, black 42%);
+}
+.guide-photo img {
+  object-fit: cover;
+  mask-image: linear-gradient(90deg, transparent 10%,black 42%), linear-gradient(to top,transparent,black 19%);
+  mask-composite: intersect;
+}
+.guide-copy {
+  position: relative;
+  width: 60%;
+  padding: 3.3cqw 0 1rem 4cqw;
+  font-size: clamp(.95rem,1.82cqw,1.12rem);
+}
+.guide-count {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--color-brand);
+  font-variant-numeric: tabular-nums;
+}
+.guide-count strong { color: var(--color-accent-deep); font-size: 1.65em; }
+.type-guide-title {
+  font-size: clamp(1.8rem,4.6cqw,3.25rem);
+  font-weight: 700;
+  color: var(--color-brand);
+  line-height: 1.04;
+  margin: .65rem 0;
+  text-wrap: balance;
+}
+#symptom-panel h4 {
+  font: 800 clamp(.9rem,1.7cqw,1.1rem)/1.22 var(--font-sans);
+  color: var(--color-brand);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+#symptom-panel svg,.guide-footer svg { flex-shrink: 0; }
+.guide-warning,.guide-tests,.guide-links {
+  padding: clamp(1rem,2.1cqw,1.5rem);
+  border-radius: 26px;
+  font-size: clamp(.94rem,1.65cqw,1.05rem);
+}
+.guide-warning { background: linear-gradient(135deg,#fff2ef,#fceae7); }
+#symptom-panel .guide-warning h4 { color: #ae1915; }
+.guide-warning ul { list-style: disc; padding-left: 1.25rem; }
+.guide-warning li::marker { color: #c5231d; }
+.guide-warning li + li { margin-top: .24rem; }
+.guide-warning h4,.guide-tests h4 { margin-bottom: .8rem; }
+/* Procedures and urgent care each take the full panel width, under the overview. */
+.guide-tests,.guide-warning { grid-column: 1 / -1; }
+.guide-tests { background: var(--color-brand-soft); }
+.guide-tests ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .65rem; }
+.guide-tests li {
+  display: grid;
+  gap: .3rem;
+  padding: .9rem 1rem;
+  background: #ffffffc4;
+  box-shadow: 0 7px 14px #19227310;
+  border-radius: 18px;
+}
+.guide-tests li b { color: var(--color-brand); font-weight: 700; }
+.guide-tests li span { color: var(--color-ink-soft); font-size: .92em; line-height: 1.45; }
+.guide-tests a {
+  flex: 1;
+  min-width: 0;
+  padding: 1rem .35rem;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: .55rem;
+  text-align: center;
+  background: #ffffffac;
+  box-shadow: 0 7px 14px #19227310;
+  border-radius: 18px;
+  font-size: .93em;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.guide-tests a svg,.guide-footer li svg { color: var(--color-brand); width: 32px; height: 32px; }
+.guide-links {
+  grid-column: 1 / -1;
+  background: white;
+  box-shadow: 0 6px 16px #1922731a;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.guide-links h4 { max-width: 10rem; border-left: 4px solid var(--color-accent); padding-left: 1rem; }
+.guide-links a { display: flex; align-items: center; gap: .5rem; }
+.guide-links svg { color: var(--color-accent-deep); }
+#symptom-panel a:hover { color: var(--color-accent-deep); text-decoration: underline; }
+.guide-footer,.guide-footer > a,.guide-footer ul,.guide-footer li,.guide-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.guide-footer { margin: 2.4rem 3% 0; font-weight: 650; gap: 2.5vw; justify-content: flex-end; }
+.guide-footer > a,.guide-controls button:last-child { background: linear-gradient(105deg, var(--color-brand), var(--color-accent-deep)); color: white; }
+.guide-footer > a { padding: 1rem 1.65rem; border-radius: 3rem; box-shadow: 0 10px 20px #19227326; }
+.guide-footer li { border-left: 1px solid var(--color-line); padding-left: 1.3vw; max-width: 12rem; line-height: 1.2; }
+.guide-controls { margin-left: auto; background: #ffffffad; padding: .4rem; border-radius: 3rem; font-variant-numeric: tabular-nums; }
+.guide-controls button { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 50%; box-shadow: 0 6px 16px #19227322; cursor: pointer; }
+.guide-controls button:hover,.guide-footer > a:hover { filter: brightness(1.16); }
+@media(max-width: 78rem) {
+  .guide-footer ul { display: none; }
+  .guide-layout { --wheel-col: 36; }
+}
+@media(max-width: 67rem) {
+  .guide-layout { grid-template-columns: minmax(0,1fr); }
+  .guide-wheel { display: none; }
+  .guide-select { display: block; background: white; color: var(--color-brand); border: 1px solid var(--color-line); padding: .85rem; border-radius: 1rem; max-width: 100%; font-weight: 700; }
+  .symptom-guide { padding: 3rem 4%; }
+  .guide-heading { max-width: 88%; }
+}
+@media(max-width: 48rem) {
+  .guide-heading { max-width: 100%; margin-bottom: 1rem; }
+  #symptom-panel { grid-template-columns: minmax(0,1fr); grid-template-rows: repeat(4,auto); border-radius: 24px; padding: 0 10px 12px; gap: .7rem; }
+  .guide-copy { padding: 1.2rem; width: 100%; }
+  .guide-copy h3 { max-width: 70%; }
+  .guide-overview { min-height: 0; }
+  .guide-photo { width: 34%; height: 7rem; }
+  .guide-links,.guide-footer { flex-direction: column; align-items: stretch; gap: .75rem; }
+  .guide-links h4 { max-width: none; }
+  .guide-controls { margin: auto; order: -1; }
+  .guide-footer > a { justify-content: center; }
+}
+@container (max-width: 48rem) {
+  .guide-tests > div { flex-direction: column; }
+  .guide-tests a { display: flex; justify-content: start; padding: .5rem; }
+  .guide-tests a svg { width: 20px; height: 20px; }
+}
+
+/* Closed and open states, on screens wide enough to show the wheel.
+   Closed: the wheel sits in the middle of the layout and the panel is hidden.
+   Open: the wheel slides back to its column and the panel slides in, its blocks one after another. */
+@media (min-width: 67.01rem) {
+  .guide-layout { container-type: inline-size; }
+  .guide-wheel { transition: translate .8s cubic-bezier(.22,1,.36,1), scale .8s cubic-bezier(.22,1,.36,1); }
+  .is-closed .guide-wheel { translate: calc(50cqw - 50%) 0; scale: 1.2; }
+  .is-closed { padding-block: 3.5rem; }
+  #symptom-panel { transition: opacity .55s ease .2s, translate .75s cubic-bezier(.22,1,.36,1) .15s, visibility 0s linear 0s; }
+  .is-closed #symptom-panel {
+    opacity: 0;
+    translate: 6rem 0;
+    visibility: hidden;
+    transition: opacity .3s ease, translate .5s ease, visibility 0s linear .5s;
+  }
+  .guide-layout:not(.is-closed) #symptom-panel article:not([inert]) > * { animation: guide-in .6s cubic-bezier(.22,1,.36,1) both; }
+  .guide-layout:not(.is-closed) #symptom-panel article:not([inert]) > :nth-child(1) { animation-delay: .25s; }
+  .guide-layout:not(.is-closed) #symptom-panel article:not([inert]) > :nth-child(2) { animation-delay: .35s; }
+  .guide-layout:not(.is-closed) #symptom-panel article:not([inert]) > :nth-child(3) { animation-delay: .45s; }
+}
+@keyframes guide-in { from { opacity: 0; translate: 0 1rem; filter: blur(6px); } }
+/* The panel photo eases in from a slight zoom each time the symptom changes. */
+.guide-layout:not(.is-closed) #symptom-panel article:not([inert]) .guide-photo img { animation: photo-in 1.1s cubic-bezier(.22,1,.36,1) .2s backwards; }
+@keyframes photo-in { from { opacity: 0; scale: 1.12; } }
+
+/* Each petal knows its angle, so it can move straight outward from the centre. */
+.guide-wheel button {
+  --a: calc(-90deg + var(--i) * 360deg / var(--n));
+  transition: translate .55s cubic-bezier(.34,1.56,.64,1), filter .4s ease;
+}
+.guide-wheel button:hover { translate: calc(cos(var(--a)) * .9cqw) calc(sin(var(--a)) * .9cqw); }
+.guide-wheel button[aria-pressed=true] {
+  translate: calc(cos(var(--a)) * 2.4cqw) calc(sin(var(--a)) * 2.4cqw);
+  filter: drop-shadow(0 12px 18px #0b7e7640);
+  z-index: 1;
+}
+/* 3D: the wheel is a tilted disc in perspective. It leans toward the cursor (--rx/--ry, set from JS), sways
+   slowly while closed (--sx/--sy), the centre floats above it and the chosen petal rises toward the viewer. */
+@property --sx { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --sy { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.guide-wheel {
+  transform-style: preserve-3d;
+  transform: perspective(1500px) rotateX(calc(var(--rx, 0deg) + var(--sx))) rotateY(calc(var(--ry, 0deg) + var(--sy)));
+  box-shadow: calc(var(--ry, 0deg) / 1deg * -1.4px) calc(26px + var(--rx, 0deg) / 1deg * 1.4px) 60px #19227330, 0 6px 16px #1922731a;
+}
+@media (min-width: 67.01rem) {
+  .guide-wheel { transition: translate .8s cubic-bezier(.22,1,.36,1), scale .8s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1), box-shadow .6s cubic-bezier(.22,1,.36,1); }
+}
+.is-closed .guide-wheel { animation: wheel-sway 9s ease-in-out infinite; }
+@keyframes wheel-sway {
+  0%, 100% { --sx: 7deg; --sy: 0deg; }
+  25% { --sx: 0deg; --sy: 7deg; }
+  50% { --sx: -7deg; --sy: 0deg; }
+  75% { --sx: 0deg; --sy: -7deg; }
+}
+.guide-wheel button { transform: translateZ(0); transition: translate .55s cubic-bezier(.34,1.56,.64,1), transform .6s cubic-bezier(.34,1.56,.64,1), filter .4s ease; }
+.guide-wheel button:hover { transform: translateZ(28px); }
+.guide-wheel button[aria-pressed=true] { transform: translateZ(60px) scale(1.04); }
+.guide-centre { transform: translateZ(45px); }
+/* While closed, each petal in turn rises toward the viewer and settles back: big, then small. */
+.is-closed .guide-wheel button:not(:hover) {
+  animation: petal-rise calc(var(--n) * 1.1s) ease-in-out infinite;
+  animation-delay: calc(var(--i) * 1.1s + 1s);
+}
+@keyframes petal-rise { 0%, 16%, 100% { transform: translateZ(0); } 8% { transform: translateZ(40px) scale(1.05); } }
+.is-closed .guide-centre { animation: centre-float 4.5s ease-in-out infinite; }
+@keyframes centre-float { 50% { transform: translateZ(70px) scale(1.04); } }
+/* The centre ring turns to point at the chosen petal. */
+.guide-layout:not(.is-closed) .guide-centre::before {
+  rotate: calc(var(--active) * 360deg / var(--n) - 20deg);
+  transition: rotate .8s cubic-bezier(.22,1,.36,1);
+}
+.guide-hint {
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  max-width: 44rem;
+  padding: .9rem 1.6rem;
+  border-radius: 3rem;
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+  font-size: clamp(1rem, .9rem + .3vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1.35;
+  box-shadow: 0 10px 24px #1922731a;
+}
+.guide-hint svg { width: 1.6rem; height: 1.6rem; flex-shrink: 0; color: var(--color-accent-deep); }
+@keyframes hint-float { 50% { translate: 0 -5px; } }
+
+/* Petals pop in one after another when the wheel first comes into view. */
+/* Scroll-in entrance, once: the wheel spins and scales in from a blur, then the petals pop out one by one,
+   the centre image zooms in, and the click prompt rises last. */
+.guide-wheel.is-armed:not(.is-seen) { opacity: 0; }
+.guide-wheel.is-seen { animation: wheel-in 1s cubic-bezier(.22,1,.36,1) backwards; }
+/* The disc stands up from lying flat, like a coin lifted toward the reader. */
+@keyframes wheel-in { from { opacity: 0; scale: .85; transform: perspective(1500px) rotateX(62deg) rotateZ(-24deg); } 35% { opacity: 1; } }
+/* Petals, with their labels, fly out from behind the centre and land in place. */
+.guide-wheel.is-seen button { animation: petal-in .7s cubic-bezier(.34,1.56,.64,1) backwards; animation-delay: calc(.15s + var(--i) * 60ms); }
+@keyframes petal-in { from { opacity: 0; translate: calc(cos(var(--a)) * -14cqw) calc(sin(var(--a)) * -14cqw); transform: translateZ(-80px) scale(.7); } }
+.guide-wheel.is-seen .guide-centre { animation: centre-in .8s cubic-bezier(.34,1.56,.64,1) .3s backwards; }
+@keyframes centre-in { from { opacity: 0; scale: .4; transform: translateZ(220px); } }
+.symptom-guide:has(.guide-wheel.is-seen) .guide-hint { animation: hint-rise .7s cubic-bezier(.22,1,.36,1) 1s backwards, hint-float 2.6s ease-in-out 1.7s infinite; }
+.symptom-guide:has(.guide-wheel.is-armed:not(.is-seen)) .guide-hint,
+.symptom-guide:has(.guide-wheel.is-armed:not(.is-seen)) .guide-heading { opacity: 0; }
+.symptom-guide:has(.guide-wheel.is-seen) .guide-heading { animation: hint-rise .8s cubic-bezier(.22,1,.36,1) backwards; }
+@keyframes hint-rise { from { opacity: 0; translate: 0 2rem; } }
+/* While closed, a gold glow moves round the petals in turn to invite a click, and the centre ring turns. */
+.is-closed .guide-wheel button > .petal-shape > .petal-depth + path {
+  animation: petal-hint calc(var(--n) * 1.1s) ease-in-out infinite;
+  animation-delay: calc(var(--i) * 1.1s + 1s);
+}
+@keyframes petal-hint {
+  0%, 16%, 100% { stroke-width: 38; }
+  8% { stroke: var(--guide-gold); stroke-width: 50; }
+}
+.is-closed .guide-wheel .type-petal svg {
+  animation: icon-nudge calc(var(--n) * 1.1s) ease-in-out infinite;
+  animation-delay: calc(var(--i) * 1.1s + 1s);
+}
+@keyframes icon-nudge { 0%, 16%, 100% { scale: 1; } 8% { scale: 1.22; } }
+.is-closed .guide-centre::before { animation: ring-spin 18s linear infinite; }
+@keyframes ring-spin { to { rotate: 360deg; } }
+/* On first view the entrance plays, then the closed-state loops take over. */
+.is-closed .guide-wheel.is-seen { animation: wheel-in 1s cubic-bezier(.22,1,.36,1) backwards, wheel-sway 9s ease-in-out 1s infinite; }
+.is-closed .guide-wheel.is-seen button:not(:hover) {
+  animation: petal-in .75s cubic-bezier(.34,1.56,.64,1) backwards, petal-rise calc(var(--n) * 1.1s) ease-in-out infinite;
+  animation-delay: calc(.15s + var(--i) * 60ms), calc(var(--i) * 1.1s + 2s);
+}
+.is-closed .guide-wheel.is-seen .guide-centre { animation: centre-in .8s cubic-bezier(.34,1.56,.64,1) .3s backwards, centre-float 4.5s ease-in-out 1.5s infinite; }
+@media (max-width: 67rem) { .guide-hint { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .guide-wheel, #symptom-panel { transition: none !important; }
+  .guide-wheel { transform: none; }
+  #symptom-panel article > *, #symptom-panel img, .guide-wheel, .guide-wheel *, .guide-hint, .guide-heading, .guide-centre::before { animation: none !important; transition: none !important; }
+}

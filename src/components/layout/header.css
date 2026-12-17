@@ -1,0 +1,87 @@
+.practice-header { color:#080f40; }
+.practice-header > div:first-child > div:last-child > a { background:var(--color-brand); gap:.55em; }
+.type-nav { font-size:clamp(.91rem,1vw,1.125rem); font-weight:700; line-height:1.4; }
+@media(min-width:80rem) {
+  .practice-header > div:first-child { height:clamp(72px,4.8vw,88px); width:88%; max-width:none; }
+  .practice-header > div:first-child > div:first-child { width:172px; }
+  .practice-header nav { margin:auto; }
+  .practice-header nav > ul { gap:1.85vw; color:#080f40; }
+  .type-nav[aria-current] { padding:.55em 1.25em; background:#eaebff; border-radius:3em; }
+  .practice-header > div:first-child > div:last-child { margin:0; gap:1.3vw; }
+  .practice-header > div:first-child > div:last-child > a { width:13.3vw; font-size:.95vw; }
+  .practice-header a[title] { background:#e5e7fd; color:#112379; }
+  .practice-header a[title]:hover { background:#cdd4ff; }
+}
+@media (min-width: 80rem) {
+  .header-logo {
+    position: absolute;
+    inset: 2px auto auto 0;
+    width: 172px;
+    height: 95%;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    text-align: center;
+    background: white;
+    transition: height 200ms ease;
+  }
+  .header-logo:not(.header-logo-expanded) {
+    flex-direction: row;
+    text-align: left;
+    gap: 8px;
+  }
+  .header-logo:not(.header-logo-expanded) > span:first-child {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+  .header-logo:not(.header-logo-expanded) > span:last-child > span:first-child {
+    font-size: 1rem;
+    line-height: 1.1;
+  }
+  .header-logo:not(.header-logo-expanded) > span:last-child > span:last-child {
+    margin-top: 2px;
+    line-height: 1.15;
+  }
+  .header-logo > span:last-child > span {
+    white-space: normal;
+    color: var(--color-brand);
+    text-wrap: balance;
+  }
+  .header-logo > span:last-child > span:last-child {
+    margin-top: 4px;
+    font-size: 0.7rem;
+  }
+  .header-logo-expanded {
+    height: min(167px, calc(100% + 4.5vw - 6px));
+    border: 1px solid var(--color-brand);
+    border-bottom-width: 3px;
+    border-radius: 25px;
+  }
+  .header-logo > span:last-child > span:first-child { font-size: 1.14rem; }
+  .header-logo-expanded > span:first-child { display: grid; width: 47px; height: 47px; }
+  .header-logo-expanded svg { width: 30px; height: 30px; }
+}
+
+/* Compact (scrolled) logo on wide screens: sized to its content, so the name and the specialty each sit on
+   one line beside the icon. Below 114rem there is not room before the menu, and both wrap instead. */
+@media (min-width: 114rem) {
+  .header-logo:not(.header-logo-expanded) { width: auto; gap: 10px; }
+  .header-logo:not(.header-logo-expanded) > span:last-child > span { white-space: nowrap; }
+  .header-logo:not(.header-logo-expanded) > span:last-child > span:last-child { margin-top: 3px; font-size: 0.74rem; letter-spacing: .02em; }
+}
+
+@media (max-width: 24rem) {
+  .header-logo > span:last-child > span:first-child { font-size: 0.92rem; }
+  .header-logo > span:last-child > span:last-child { font-size: 0.68rem; }
+}
+@media(min-width:40rem) and (max-width:79.99rem) {
+  .practice-header > div:first-child > div:last-child > a { width:215px; }
+}
+@media (min-width: 80rem) and (max-width: 94rem) {
+  .header-logo-expanded { gap: 2px; }
+  .header-logo-expanded > span:first-child { width: 36px; height: 36px; }
+}
+@media (min-width: 80rem) and (max-width: 85rem) {
+  .practice-header nav > ul { gap: 1.35vw; }
+}

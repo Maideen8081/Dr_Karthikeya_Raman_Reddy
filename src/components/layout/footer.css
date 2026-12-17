@@ -1,0 +1,36 @@
+.practice-footer {
+  position: relative;
+  isolation: isolate;
+  background: #001638;
+  border-top: 4px solid var(--color-accent);
+  --color-accent: #13d9fb;
+  --color-accent-hover: #61e6ff;
+  --color-on-ink: #f3f7ff;
+  --color-on-ink-muted: #c9d5e9;
+}
+.practice-footer .footer-profile {
+  border-color: #12bcf0;
+  background: linear-gradient(110deg, #07558d, #052b57 22%, #032650 84%, #046ca7);
+}
+.practice-footer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0 0 auto auto;
+  width: min(100%, 42rem);
+  height: clamp(24rem, 28vw, 36rem);
+  background: url("/images/gastro-hero.webp") right center / auto 100% no-repeat;
+  opacity: .42;
+  filter: grayscale(1);
+  mix-blend-mode: luminosity;
+  mask-image: linear-gradient(transparent, black 22%, black 80%, transparent),
+    linear-gradient(90deg, transparent 8%, #0007 46%, #000 75%);
+  mask-composite: intersect;
+}
+@media (max-width: 98rem) {
+  .practice-footer::before { opacity: .24; }
+}
+.practice-footer :focus-visible {
+  outline-color: var(--color-accent-hover);
+}

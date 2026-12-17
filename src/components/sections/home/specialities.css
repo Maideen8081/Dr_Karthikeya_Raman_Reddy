@@ -1,0 +1,165 @@
+.specialities {
+  --care-green: var(--color-brand);
+  container-type: inline-size;
+  max-width: 2000px;
+  margin-inline: auto;
+  color: var(--color-ink);
+}
+.specialities-layout {
+  background: #f7f8ff url("/images/specialities/care.webp") center / 100% 100% no-repeat;
+  padding: 3cqw 0 3.8cqw 3.9cqw;
+  display: grid;
+  grid-template-columns: 59.7cqw 1fr;
+  align-items: center;
+}
+.specialities-heading { padding-left: 1.8cqw; }
+.type-specialities-kicker {
+  display: flex;
+  align-items: center;
+  gap: .9em;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  color: var(--care-green);
+  font-size: max(.8rem,.92cqw);
+  font-weight: 800;
+}
+.type-specialities-kicker::before {
+  content: "";
+  width: 3em;
+  height: 3px;
+  background: linear-gradient(90deg,var(--care-green),#c5cfff);
+}
+.type-specialities-heading {
+  font-size: 4cqw;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1.09;
+  color: inherit;
+  margin: 1cqw 0 2cqw;
+}
+.type-specialities-heading em {
+  display: block;
+  width: fit-content;
+  position: relative;
+  color: var(--care-green);
+}
+.type-specialities-heading svg {
+  width: 35%;
+  position: absolute;
+  right: 0;
+  top: 107%;
+}
+.type-specialities-intro { font-size: max(1rem,1.2cqw); line-height: 1.5; }
+.specialities-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: .8cqw;
+  margin-top: 2cqw;
+}
+.specialities-grid li { --tint: var(--color-brand-soft-strong); --outline: #c5cfff; }
+.specialities-grid li:is(:nth-child(2),:nth-child(4),:nth-child(5),:nth-child(7)) {
+  --tint: var(--color-brand-soft);
+  --outline: var(--color-line);
+}
+.specialities-grid a {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  place-items: center;
+  gap: .35cqw;
+  padding: 1cqw .55cqw .75cqw;
+  border: 1px solid var(--outline);
+  border-radius: 1.85cqw;
+  text-align: center;
+  background: linear-gradient(155deg,white 8%,var(--tint) 100%);
+  box-shadow: inset 0 0 0 2px #ffffffae,0 .8cqw 1.3cqw -.65cqw #15278530;
+  transition: transform .2s, border-color .2s;
+}
+.specialities-grid img {
+  width: 8cqw;
+  height: 5cqw;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: brightness(1.12) contrast(1.08);
+}
+.type-speciality {
+  font: 750 1.22cqw/1.16 var(--font-sans);
+  letter-spacing: -.025em;
+  color: inherit;
+  text-wrap: balance;
+  max-width: 10em;
+  min-height: 2.32em;
+  align-content: center;
+}
+.specialities-grid span,.specialities-badges span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--care-green);
+  border-radius: 50%;
+}
+.specialities-grid span {
+  width: 2.55cqw;
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  background: linear-gradient(white,#f5f6ff) padding-box,linear-gradient(110deg,var(--color-brand),var(--color-accent)) border-box;
+}
+.specialities-grid svg,.specialities-badges svg { width: 62%; height: 62%; }
+.specialities-grid a:is(:hover,:focus-visible) { border-color: var(--care-green); transform: translateY(-3px); }
+.specialities-grid a:is(:hover,:focus-visible) span { background: var(--care-green); color: white; }
+.specialities-badges {
+  display: grid;
+  gap: 2cqw;
+  margin-left: 3cqw;
+  margin-top: -3cqw;
+}
+.type-speciality-badge {
+  display: flex;
+  align-items: center;
+  gap: .65cqw;
+  width: 13cqw;
+  padding: .5cqw 1cqw .5cqw .65cqw;
+  border-radius: 4rem;
+  background: linear-gradient(105deg,#fffffff2,#eef0ffce);
+  border: 1px solid #ffffffac;
+  box-shadow: 0 .8cqw 1.7cqw #1527851c;
+  font-size: 1cqw;
+  font-weight: 700;
+  line-height: 1.23;
+  text-wrap: balance;
+}
+.specialities-badges span { width: 3.4cqw; aspect-ratio: 1; background: linear-gradient(145deg,white,var(--color-brand-soft-strong)); }
+.specialities-badges li:first-child { margin-left: 1.7cqw; width: 12cqw; }
+.specialities-badges li:nth-child(3) { margin-left: 1cqw; }
+.specialities-badges li:last-child { margin-left: 3.6cqw; width: 17cqw; }
+
+@container (max-width: 70rem) {
+  .specialities-layout { display: block; padding: 3rem 4%; background: #f7f8ff; }
+  .specialities-heading { padding: 0; }
+  .type-specialities-heading { font-size: 6cqw; margin: 1rem 0 1.6rem; }
+  .specialities-grid { gap: 1rem; margin-top: 1.5rem; }
+  .specialities-grid a { padding: 1rem .5rem; gap: .6rem; border-radius: 1.3rem; }
+  .type-speciality { font-size: 1rem; }
+  .specialities-grid img { width: 105px; height: 67px; }
+  .specialities-grid span { width: 36px; }
+  .specialities-badges {
+    margin: 2rem -4.35% -3rem;
+    padding: 2rem 4%;
+    background: url("/images/specialities/care.webp") right center / auto 100% no-repeat;
+    gap: .6rem;
+  }
+  .specialities-badges li.type-speciality-badge {
+    margin: 0;
+    width: min(55%,16rem);
+    font-size: .9rem;
+    gap: .6rem;
+    padding: .45rem .8rem;
+  }
+  .specialities-badges span { width: 38px; }
+}
+@container (max-width: 48rem) {
+  .type-specialities-heading { font-size: 7.5cqw; }
+  .specialities-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }
+  .type-speciality { font-size: clamp(.78rem,3.65cqw,1rem); }
+  .specialities-badges li.type-speciality-badge { font-size: .8rem; padding: .4rem; }
+}
