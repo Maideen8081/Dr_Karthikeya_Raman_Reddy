@@ -32,7 +32,7 @@ export default function PrivacyPolicyPage() {
         {
           heading: "Third-party services",
           body: [
-            "Videos are embedded from YouTube in privacy-enhanced mode and load only when you press play. Maps are provided by Google Maps. These services have their own privacy policies.",
+            "On the Media page, YouTube videos are embedded in privacy-enhanced mode and load only when you press play, and any Instagram posts are loaded from Instagram. Maps are provided by Google Maps. These services have their own privacy policies.",
           ],
         },
         {

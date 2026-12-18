@@ -7,7 +7,6 @@ import { locations } from "@/data/locations";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd, breadcrumbSchema } from "@/lib/jsonld";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { CtaBand } from "@/components/sections/shared/CtaBand";
 
 export const metadata = pageMetadata({
   title: "About Dr B Karthikeya Raman Reddy",
@@ -248,7 +247,6 @@ export default function AboutPage() {
         </AboutSection>
       )}
 
-      <CtaBand title={`Book a consultation with ${siteConfig.shortName}`} />
     </>
   );
 }

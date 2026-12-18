@@ -16,8 +16,8 @@ export default function HomePage() {
     <>
       <Hero />
       <CareCards />
-      <AboutIntro />
       <Specialities />
+      <AboutIntro />
       <SymptomFinder />
       <GuidesPreview />
       <GoogleReviews />

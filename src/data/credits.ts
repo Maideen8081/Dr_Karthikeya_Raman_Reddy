@@ -59,6 +59,20 @@ export const imageCredits: ImageCredit[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
   },
   {
+    label: "Pancreatic tumour CT",
+    source: "https://commons.wikimedia.org/wiki/File:Azinuszellkarzinom_des_Pankreasschwanz_-_CT_axial_001.jpg",
+    author: "Hellerhoff (cropped)",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+  },
+  {
+    label: "Pancreatic cancer ultrasound",
+    source: "https://commons.wikimedia.org/wiki/File:Ultrasonography_of_pancreatic_cancer.jpg",
+    author: "Mikael Häggström, M.D. (cropped)",
+    licence: "CC0 1.0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+  },
+  {
     label: "Cirrhosis microscopy",
     source: "https://commons.wikimedia.org/wiki/File:Cirrhosis_liver.jpg",
     author: "Narraburra (cropped)",

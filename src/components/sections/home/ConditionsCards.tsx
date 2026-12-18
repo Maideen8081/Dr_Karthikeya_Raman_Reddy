@@ -19,14 +19,14 @@ const groupIcons: Record<Condition["group"], LucideIcon> = {
   Bowel: Waves,
 };
 
-/** Condition cards, no links (each condition has its own page in the menu): four cards a row on wide screens, two on tablets, one on phones. */
+/** Condition cards, no links (each condition has its own page in the menu): four cards a row on wide screens, two on tablets, one on phones. A short last row is centred. */
 export function ConditionsCards({ items }: { items: ConditionCard[] }) {
   return (
-    <ul className="mt-12 grid gap-[30px] sm:grid-cols-2 xl:grid-cols-4">
+    <ul className="mt-12 flex flex-wrap justify-center gap-[30px]">
       {items.map((c) => {
         const Icon = groupIcons[c.group];
         return (
-          <li key={c.slug} className="flex">
+          <li key={c.slug} className="flex w-full sm:w-[calc((100%-30px)/2)] xl:w-[calc((100%-90px)/4)]">
             <article className="flex w-full flex-col overflow-hidden rounded-2xl border-b-[3px] border-brand bg-white shadow-[0_20px_45px_-26px_rgb(25_34_115/0.4)]">
               {/* Container query units keep the overlay title inside the photo at every card width */}
               <span className="@container relative block aspect-[5/4] overflow-hidden">

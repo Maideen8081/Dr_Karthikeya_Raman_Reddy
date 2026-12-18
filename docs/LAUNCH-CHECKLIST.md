@@ -8,10 +8,12 @@
 | Public email | karthikeyaraman.b@gmail.com | Form labels it an agency contact |
 | WhatsApp | Not shown | No patient WhatsApp number supplied |
 | Video consultations | "Not offered at present" | Unconfirmed |
+| Instagram / YouTube | Media page shows the intro video and 3 CARE Hospitals YouTube videos; Instagram section hidden | No confirmed account found. Add the profile URL to `instagramProfile` and post/reel URLs to `instagramPosts` in src/data/videos.ts |
 | Fees | "Desk will tell you" | Not supplied |
 | Procedures performed | Card hidden (`achievements` in src/data/home.ts, value null) | Need the doctor's own count, e.g. total endoscopies/ERCPs to date |
 | Patient reviews | Five real Google reviews on the home page (`src/data/reviews.ts`); hero card still hidden | Owner asked for them on 16 Dec 2026 (4.9 from 15 reviews). Refresh rating, count and reviews from the Google profile before launch |
 | Research / thesis | Not on the site | Yashoda profile reportedly lists a DrNB thesis on NAFLD in type 2 diabetes and an MD thesis on lipid profiles in CKD; confirm titles with the doctor, then add to the About page |
+| Condition & procedure copy | 9 condition pages, 10 procedure pages, all from the doc's care groups and procedure list | General patient information written for the site. Ask the doctor to review it, especially the new "Pancreatic & bile duct tumours" page and the "Risks and alternatives" text on each procedure |
 | Symptom finder copy | Live on home page (`src/data/symptoms.ts`) | General information; ask the doctor to review the wording |
 | Awards | Not shown | Best Case Presentation (ISG 2022), APJ Abdul Kalam Excellence Award (2024): need certificates |
 | Publications | Not shown | 2016 papers are a possible match, authorship unconfirmed |

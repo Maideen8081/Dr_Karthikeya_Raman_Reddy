@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import { ConsultantFrame } from "./ConsultantFrame";
 import { aboutSlides } from "@/data/doctor";
 import { cn } from "@/lib/utils";
 import { ButtonLink } from "@/components/ui/Button";
@@ -27,8 +27,8 @@ export function AboutIntro() {
 
   return (
     <section
-      // Less bottom padding: Our specialities follows directly.
-      className="bg-white pb-10 pt-[clamp(4.5rem,3rem+5vw,8rem)] lg:pb-12"
+      // Less top padding: it follows Our specialities directly.
+      className="bg-white pb-[clamp(4.5rem,3rem+5vw,8rem)] pt-10 lg:pt-12"
       aria-labelledby="about-title"
       aria-roledescription="carousel"
       onMouseEnter={() => setPaused(true)}
@@ -56,20 +56,8 @@ export function AboutIntro() {
                 on ? "opacity-100" : "pointer-events-none opacity-0",
               )}
             >
-              <div className={cn(
-                // Height is capped by the viewport so the whole slide fits on a laptop screen.
-                "relative aspect-[4/3] overflow-hidden rounded-[var(--radius-media)] bg-linear-to-b from-brand-soft to-brand-soft-strong lg:aspect-auto lg:h-[min(66svh,36rem)]",
-                // Alternate sides on desktop: image left, then right, then left.
-                i % 2 === 1 && "lg:order-last",
-              )}>
-                <Image
-                  src={slide.image.src}
-                  alt={slide.image.alt}
-                  fill
-                  sizes="(min-width: 1024px) 40vw, 92vw"
-                  className={slide.image.fit === "contain" ? "object-contain pt-6" : "object-cover"}
-                  style={{ objectPosition: slide.image.position ?? "50% 50%" }}
-                />
+              <div className={cn("min-w-0", i % 2 === 1 && "lg:order-last")}>
+                <ConsultantFrame slide={slide} />
               </div>
 
               <div>

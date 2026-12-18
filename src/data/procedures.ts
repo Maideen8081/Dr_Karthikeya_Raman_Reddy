@@ -41,6 +41,8 @@ export const procedures: Procedure[] = [
       "Do not drive for the rest of the day after sedation",
     ],
     risks: standardRisks,
+    alternatives:
+      "Depending on the question, a barium swallow, CT scan or breath and stool tests for H. pylori may be used. They cannot take biopsies or treat bleeding, so endoscopy is preferred when there are warning signs.",
     relatedConditions: ["acid-reflux-gastritis", "cirrhosis-hepatitis", "swallowing-difficulty-achalasia"],
     faqs: [
       {
@@ -83,6 +85,8 @@ export const procedures: Procedure[] = [
       "Biopsy and polyp results are discussed at follow-up",
     ],
     risks: standardRisks,
+    alternatives:
+      "Stool tests and CT colonography can screen the bowel, but an abnormal result usually still needs a colonoscopy, and polyps can only be removed during colonoscopy.",
     relatedConditions: ["inflammatory-bowel-disease", "ibs-constipation-bowel-habits"],
     faqs: [
       {
@@ -128,7 +132,9 @@ export const procedures: Procedure[] = [
     ],
     risks:
       "ERCP is a well-established procedure. Specific risks include pancreatitis after ERCP, bleeding, infection and, rarely, perforation. These are discussed in detail before the procedure.",
-    relatedConditions: ["bile-duct-stones-jaundice", "pancreatitis-pancreatic-cysts"],
+    alternatives:
+      "MRCP and EUS show the bile ducts but do not treat them. If ERCP is not possible, drainage through the skin by a radiologist (PTBD), EUS-guided drainage or surgery may be considered.",
+    relatedConditions: ["bile-duct-stones-jaundice", "pancreatitis-pancreatic-cysts", "pancreatic-biliary-tumours"],
     faqs: [
       {
         q: "Will I need to stay in hospital after ERCP?",
@@ -169,7 +175,9 @@ export const procedures: Procedure[] = [
       "Sample results usually take a few days",
     ],
     risks: standardRisks,
-    relatedConditions: ["pancreatitis-pancreatic-cysts", "bile-duct-stones-jaundice"],
+    alternatives:
+      "CT, MRI and MRCP give an overview of the pancreas and bile ducts. EUS is added when closer detail or a tissue sample is needed.",
+    relatedConditions: ["pancreatitis-pancreatic-cysts", "bile-duct-stones-jaundice", "pancreatic-biliary-tumours"],
     faqs: [
       {
         q: "How is EUS different from a normal ultrasound?",
@@ -210,6 +218,8 @@ export const procedures: Procedure[] = [
     ],
     risks:
       "POEM has a good safety record in experienced hands. Risks include bleeding, air leakage around the oesophagus, infection and later acid reflux, which is usually treatable with medicine.",
+    alternatives:
+      "Balloon dilatation and laparoscopic Heller myotomy are the main alternatives. Botulinum toxin injection gives short-term relief for people who are not fit for other options. The choice depends on the type of achalasia and your health.",
     relatedConditions: ["swallowing-difficulty-achalasia"],
     faqs: [
       {
@@ -245,11 +255,13 @@ export const procedures: Procedure[] = [
       "Repeat sessions until the varices are closed",
     ],
     risks: standardRisks,
+    alternatives:
+      "Beta-blocker medicines can prevent a first bleed in some patients. When bleeding is not controlled endoscopically, a radiological shunt (TIPS) may be considered.",
     relatedConditions: ["cirrhosis-hepatitis"],
     faqs: [],
   },
   {
-    slug: "emr-polypectomy",
+    slug: "endoscopic-mucosal-resection",
     name: "Endoscopic mucosal resection (EMR)",
     shortName: "EMR",
     usedFor: "Larger polyps and early flat lesions",
@@ -264,7 +276,10 @@ export const procedures: Procedure[] = [
     duringProcedure: ["Done under sedation", "Time depends on size and site of the lesion"],
     recovery: ["Short observation, sometimes overnight", "Pathology results discussed at follow-up"],
     risks: standardRisks,
-    relatedConditions: ["acid-reflux-gastritis", "ibs-constipation-bowel-habits"],
+    alternatives:
+      "Endoscopic submucosal dissection (ESD) may suit some lesions. Surgery is advised when a lesion is too deep or too large to remove through the endoscope.",
+    // Small polyps are removed at colonoscopy (polypectomy); EMR is for lesions too large for that.
+    relatedConditions: [],
     faqs: [],
   },
   {
@@ -288,7 +303,9 @@ export const procedures: Procedure[] = [
     duringProcedure: ["Done under sedation or anaesthesia", "X-ray guidance is used for some stents"],
     recovery: ["Diet advice specific to the stent or dilatation", "Repeat dilatation may be needed for some strictures"],
     risks: standardRisks,
-    relatedConditions: ["swallowing-difficulty-achalasia", "bile-duct-stones-jaundice"],
+    alternatives:
+      "Depending on the cause and site of the narrowing, surgery, a feeding tube or drainage by a radiologist may be considered instead.",
+    relatedConditions: ["swallowing-difficulty-achalasia", "bile-duct-stones-jaundice", "pancreatic-biliary-tumours"],
     faqs: [],
   },
   {
@@ -316,6 +333,8 @@ export const procedures: Procedure[] = [
     duringProcedure: ["You stay awake so you can swallow or squeeze when asked", "Takes about 20 to 40 minutes"],
     recovery: ["You can return to normal activities immediately"],
     risks: "Manometry is very low risk. You may feel brief discomfort in the nose or throat, or mild soreness.",
+    alternatives:
+      "A barium swallow or defaecography can add information, but neither measures muscle pressure directly.",
     relatedConditions: ["swallowing-difficulty-achalasia", "ibs-constipation-bowel-habits"],
     faqs: [],
   },
@@ -339,6 +358,8 @@ export const procedures: Procedure[] = [
     duringProcedure: ["Done under deep sedation or anaesthesia", "Can take 1 to 2 hours"],
     recovery: ["Observation for a few hours", "Bloating is common and settles"],
     risks: standardRisks,
+    alternatives:
+      "Capsule endoscopy views the small bowel but cannot take biopsies or treat lesions. CT or MR enterography images the bowel from outside.",
     relatedConditions: ["inflammatory-bowel-disease"],
     faqs: [],
   },

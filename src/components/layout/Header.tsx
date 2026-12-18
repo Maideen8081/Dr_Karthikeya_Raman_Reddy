@@ -73,7 +73,7 @@ export function Header() {
           <Logo className={cn("header-logo", !scrolled && "header-logo-expanded")} />
         </div>
 
-        <nav ref={navRef} aria-label="Main" className="hidden xl:ml-auto xl:block">
+        <nav ref={navRef} aria-label="Main" className="hidden xl:ml-auto xl:mr-5 xl:block">
           <ul className="flex items-center gap-5 text-ink">
             {mainNav.map((item) =>
               item.children ? (
@@ -145,7 +145,7 @@ export function Header() {
           >
             <CalendarDays size={21} aria-hidden="true" /> Book Appointment
           </Link>
-          <div className="hidden gap-2 xl:flex">
+          <div className="hidden gap-2 2xl:flex">
             {shortcuts.map(({ icon: Icon, href, label }) => (
               <a key={href} href={href} title={label} aria-label={label}
                 className="grid size-[30px] place-items-center rounded-full bg-brand text-white transition-colors hover:bg-accent-deep">

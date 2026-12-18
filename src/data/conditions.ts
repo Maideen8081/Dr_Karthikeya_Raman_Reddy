@@ -104,7 +104,7 @@ export const conditions: Condition[] = [
       },
       {
         q: "Can fatty liver be reversed?",
-        a: "Early fatty liver often improves a great deal with sustained weight loss, diet change, exercise and control of diabetes. Dr Karthikeya explains this in his CARE Hospitals videos on this site.",
+        a: "Early fatty liver often improves a great deal with sustained weight loss, diet change, exercise and control of diabetes. Dr Karthikeya explains this in his CARE Hospitals videos on the Media page.",
       },
     ],
   },
@@ -199,7 +199,7 @@ export const conditions: Condition[] = [
     ],
     whenToSeeDoctor:
       "Jaundice always needs medical review. Jaundice with fever and chills is an emergency: go to the nearest hospital straight away.",
-    relatedProcedures: ["ercp", "endoscopic-ultrasound"],
+    relatedProcedures: ["ercp", "endoscopic-ultrasound", "stenting-dilatation"],
     faqs: [
       {
         q: "Do bile duct stones need surgery?",
@@ -263,6 +263,60 @@ export const conditions: Condition[] = [
     ],
   },
   {
+    slug: "pancreatic-biliary-tumours",
+    name: "Pancreatic & bile duct tumours: evaluation",
+    shortName: "Pancreatic & bile duct tumours",
+    group: "Pancreas & bile duct",
+    summary:
+      "A mass, narrowing or painless jaundice found on a scan, evaluated with EUS-guided sampling and ERCP, with stenting to relieve blockage and referral for surgery or oncology.",
+    image: { src: "/images/conditions/pancreatic-tumour-us.webp", alt: "Ultrasound scan showing a dark mass in the pancreas" },
+    overview: [
+      "Tumours of the pancreas, bile duct (cholangiocarcinoma), gallbladder or ampulla are often found because of jaundice, weight loss or an unexpected finding on a scan. Not every lump or narrowing is cancer, and an accurate diagnosis decides the right next step.",
+      "The gastroenterologist's role is evaluation: a close look with endoscopic ultrasound (EUS), a tissue sample for diagnosis, and staging. When a tumour blocks the bile duct or the outlet of the stomach, a stent placed endoscopically can relieve jaundice and help you eat again. Surgery, chemotherapy and radiotherapy are planned together with the surgical and oncology teams.",
+    ],
+    symptoms: [
+      "Jaundice, often without pain",
+      "Itching, dark urine and pale stools",
+      "Unexplained weight loss or loss of appetite",
+      "Upper-abdominal or back pain",
+      "New diabetes in later life",
+      "Vomiting after meals from a blocked stomach outlet",
+    ],
+    causes: [
+      "Smoking",
+      "Long-standing chronic pancreatitis",
+      "Some types of pancreatic cyst",
+      "Family history or inherited syndromes",
+      "Diabetes and excess weight",
+    ],
+    evaluation: [
+      "Blood tests, including liver function and tumour markers such as CA 19-9",
+      "Contrast CT or MRI / MRCP of the pancreas and bile ducts",
+      "Endoscopic ultrasound (EUS) with fine-needle sampling for a tissue diagnosis",
+      "ERCP with brushings or biopsy of a bile duct narrowing",
+    ],
+    treatment: [
+      "Metal stent placement at ERCP to relieve jaundice",
+      "Duodenal stenting when the stomach outlet is blocked",
+      "EUS-guided drainage when ERCP is not possible",
+      "EUS-guided coeliac plexus block for pain, in selected patients",
+      "Coordinated referral for surgery, chemotherapy or radiotherapy",
+    ],
+    whenToSeeDoctor:
+      "Painless jaundice, weight loss you cannot explain, or a pancreatic mass or duct narrowing on a scan should be assessed by a gastroenterologist without delay.",
+    relatedProcedures: ["endoscopic-ultrasound", "ercp", "stenting-dilatation"],
+    faqs: [
+      {
+        q: "Does a mass on the pancreas always mean cancer?",
+        a: "No. Some masses are inflammation, benign tumours or cysts. EUS with a tissue sample is usually the most reliable way to find out.",
+      },
+      {
+        q: "Will the gastroenterologist treat the cancer?",
+        a: "The gastroenterologist confirms the diagnosis, relieves blockages with stents and coordinates care. Surgery, chemotherapy and radiotherapy are given by the surgical and oncology teams.",
+      },
+    ],
+  },
+  {
     slug: "swallowing-difficulty-achalasia",
     name: "Swallowing difficulty & achalasia",
     shortName: "Swallowing & achalasia",
@@ -300,7 +354,7 @@ export const conditions: Condition[] = [
     ],
     whenToSeeDoctor:
       "See a gastroenterologist for any new or worsening difficulty swallowing. If food is completely stuck and you cannot swallow saliva, go to emergency.",
-    relatedProcedures: ["poem", "oesophageal-anorectal-manometry", "upper-gi-endoscopy"],
+    relatedProcedures: ["poem", "oesophageal-anorectal-manometry", "upper-gi-endoscopy", "stenting-dilatation"],
     faqs: [
       {
         q: "Is POEM surgery?",
@@ -432,6 +486,10 @@ export const conditionCardImages: Record<string, { photo: string; inset: string 
   "pancreatitis-pancreatic-cysts": {
     photo: "/images/condition-cards/pseudocyst.webp",
     inset: "/images/condition-cards/pancreas.webp",
+  },
+  "pancreatic-biliary-tumours": {
+    photo: "/images/condition-cards/pancreatic-tumour-ct.webp",
+    inset: "/images/condition-cards/pancreatic-tumour-us.webp",
   },
   "swallowing-difficulty-achalasia": {
     photo: "/images/condition-cards/achalasia.webp",

@@ -8,7 +8,7 @@ import { CtaBand } from "@/components/sections/shared/CtaBand";
 export const metadata = pageMetadata({
   title: "Conditions treated",
   description:
-    "Acid reflux, fatty liver, hepatitis B and C, cirrhosis, bile duct stones, pancreatitis, swallowing difficulty, IBD and IBS: conditions treated by Dr B Karthikeya Raman Reddy in Hyderabad.",
+    "Acid reflux, fatty liver, hepatitis B and C, cirrhosis, bile duct stones, pancreatitis, pancreatic and bile duct tumours, swallowing difficulty, IBD and IBS: conditions treated by Dr B Karthikeya Raman Reddy in Hyderabad.",
   path: "/conditions",
 });
 

@@ -1,72 +1,56 @@
-import Image from "next/image";
-import Link from "next/link";
-import { Clock } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { guides } from "@/data/media";
 import { pageMetadata } from "@/lib/metadata";
-import { PageHero } from "@/components/sections/shared/PageHero";
-import { VideoGallery } from "@/components/media/VideoGallery";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { CtaBand } from "@/components/sections/shared/CtaBand";
+import { JsonLd, breadcrumbSchema } from "@/lib/jsonld";
+import { GuideCard } from "@/components/sections/education/GuideCard";
 
 export const metadata = pageMetadata({
   title: "Patient education",
   description:
-    "Videos and plain-language guides from Dr B Karthikeya Raman Reddy on fatty liver, endoscopy, EUS and ERCP, and preparing for your consultation.",
+    "Plain-language guides from Dr B Karthikeya Raman Reddy on your first consultation, endoscopy, EUS and ERCP, and fatty liver.",
   path: "/patient-education",
 });
 
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: "Patient education", path: "/patient-education" },
+];
+
+// Centred header as on the About and Contact pages, then the guides. No closing booking band (user request).
 export default function PatientEducationPage() {
   return (
     <>
-      <PageHero
-        title="Patient education"
-        intro="Short videos and guides to help you understand your condition and prepare for tests. They support, but don't replace, your consultation."
-        breadcrumbs={[
-          { name: "Home", path: "/" },
-          { name: "Patient education", path: "/patient-education" },
-        ]}
-      />
-
-      <section className="section-y" aria-labelledby="guides-title">
+      <section className="bg-white pb-4 pt-14 text-center lg:pt-20" aria-labelledby="education-title">
         <div className="container-site">
-          <SectionHeading id="guides-title" title="Guides" />
-          <ul className="mt-10 grid gap-6 md:grid-cols-2">
+          <h1
+            id="education-title"
+            className="mx-auto max-w-4xl font-display text-[clamp(2.5rem,1.6rem+3.4vw,4.5rem)] font-bold leading-[1.04] tracking-[-0.03em]"
+          >
+            Patient education
+          </h1>
+          <p className="type-lead mx-auto mt-6 max-w-2xl">
+            Plain-language guides to help you understand your condition and prepare for tests. They support, but don&apos;t
+            replace, your consultation.
+          </p>
+          <p className="mx-auto mt-5 max-w-2xl text-[0.92rem] text-muted">
+            <ShieldCheck className="mr-1.5 inline size-4.5 -translate-y-px align-middle text-accent-deep" aria-hidden="true" />
+            Every guide is checked against NHS or NIDDK patient information, linked at the end.
+          </p>
+        </div>
+        <JsonLd data={breadcrumbSchema(breadcrumbs)} />
+      </section>
+
+      <section className="pb-20 pt-12 lg:pb-28 lg:pt-16" aria-label="Guides">
+        <div className="container-site">
+          <ul className="grid gap-8 md:grid-cols-2">
             {guides.map((g) => (
               <li key={g.slug}>
-                <Link href={`/patient-education/${g.slug}`} className="group block">
-                  <span className="relative block aspect-[16/9] overflow-hidden rounded-[var(--radius-media)] bg-white">
-                    <Image
-                      src={g.image.src}
-                      alt={g.image.alt}
-                      fill
-                      sizes="(min-width: 768px) 45vw, 92vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                  </span>
-                  <span className="mt-5 flex items-center gap-2 text-[0.88rem] text-muted">
-                    <Clock className="size-4" aria-hidden="true" /> {g.readMinutes} minute read
-                  </span>
-                  <span className="mt-2 block font-display text-[1.45rem] font-semibold leading-snug tracking-tight group-hover:text-accent-deep">
-                    {g.title}
-                  </span>
-                  <span className="mt-2 block max-w-[60ch] text-muted">{g.excerpt}</span>
-                </Link>
+                <GuideCard guide={g} sizes="(min-width: 768px) 45vw, 92vw" />
               </li>
             ))}
           </ul>
         </div>
       </section>
-
-      <section className="section-y border-y border-line bg-white" aria-labelledby="videos-title">
-        <div className="container-site">
-          <SectionHeading id="videos-title" title="Videos" intro="Dr Karthikeya's introduction and his CARE Hospitals videos on fatty liver." />
-          <div className="mt-10">
-            <VideoGallery />
-          </div>
-        </div>
-      </section>
-
-      <CtaBand />
     </>
   );
 }

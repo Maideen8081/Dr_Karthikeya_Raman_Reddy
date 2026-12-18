@@ -7,7 +7,6 @@ import { JsonLd, medicalPageSchema } from "@/lib/jsonld";
 import { PageHero } from "@/components/sections/shared/PageHero";
 import { DetailLayout } from "@/components/sections/shared/DetailLayout";
 import { FaqSection } from "@/components/sections/shared/FaqSection";
-import { CtaBand } from "@/components/sections/shared/CtaBand";
 
 export const dynamicParams = false;
 
@@ -65,7 +64,6 @@ export default async function ConditionPage({ params }: PageProps<"/conditions/[
         relatedTitle="Related procedures"
       />
       <FaqSection faqs={c.faqs} title={`Questions about ${c.shortName.toLowerCase()}`} />
-      <CtaBand />
       <JsonLd data={medicalPageSchema({ name: c.name, description: c.summary, path, kind: "condition" })} />
     </>
   );

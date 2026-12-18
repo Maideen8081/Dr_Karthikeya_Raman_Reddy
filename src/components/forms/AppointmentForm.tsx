@@ -1,7 +1,21 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { CheckCircle2, Loader2, Send } from "lucide-react";
+import { useState, type FormEvent, type ReactNode } from "react";
+import {
+  CalendarDays,
+  CheckCircle2,
+  ChevronDown,
+  Hospital,
+  Loader2,
+  Mail,
+  MessageSquareText,
+  Phone,
+  Send,
+  ShieldCheck,
+  Stethoscope,
+  User,
+  type LucideIcon,
+} from "lucide-react";
 import { locations } from "@/data/locations";
 import { siteConfig } from "@/config/site";
 import { appointmentMessage, concernOptions, validateAppointment } from "@/lib/validation";
@@ -11,7 +25,41 @@ import { cn } from "@/lib/utils";
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; ref?: string; viaEmailApp?: boolean } | { kind: "error"; message: string };
 
 const field =
-  "mt-2 block h-12 w-full rounded-xl border border-line bg-white px-4 text-ink placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15";
+  "block h-13 w-full rounded-lg border border-line bg-white pl-12 pr-4 text-ink placeholder:text-muted/70 transition-all hover:border-brand-soft-strong focus:border-brand focus:outline-none focus:ring-4 focus:ring-accent/15";
+
+const labelText = "text-[0.82rem] font-semibold uppercase tracking-[0.06em] text-ink/80";
+
+/** Label with an icon inside the control. */
+function Field({
+  label,
+  optional,
+  icon: Icon,
+  iconTop,
+  className,
+  children,
+}: {
+  label: string;
+  optional?: boolean;
+  icon: LucideIcon;
+  iconTop?: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <label className={cn("block", className)}>
+      <span className={labelText}>
+        {label} {optional && <span className="font-normal normal-case tracking-normal text-muted">(optional)</span>}
+      </span>
+      <span className="relative mt-2 block">
+        <Icon
+          className={cn("pointer-events-none absolute left-4 size-5 text-brand/70", iconTop ? "top-3.5" : "top-1/2 -translate-y-1/2")}
+          aria-hidden="true"
+        />
+        {children}
+      </span>
+    </label>
+  );
+}
 
 export function AppointmentForm({ defaultLocation }: { defaultLocation?: string }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -72,7 +120,7 @@ export function AppointmentForm({ defaultLocation }: { defaultLocation?: string 
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-5 sm:grid-cols-2" aria-describedby="form-note">
+    <form onSubmit={onSubmit} noValidate className="grid gap-x-5 gap-y-6 sm:grid-cols-2" aria-describedby="form-note">
       {/* Honeypot: hidden from people, filled in by bots. */}
       <div className="hidden" aria-hidden="true">
         <label>
@@ -80,50 +128,45 @@ export function AppointmentForm({ defaultLocation }: { defaultLocation?: string 
         </label>
       </div>
 
-      <label className="text-[0.92rem] font-semibold">
-        Full name
+      <Field label="Full name" icon={User}>
         <input name="name" required autoComplete="name" className={field} placeholder="Your name" />
-      </label>
-      <label className="text-[0.92rem] font-semibold">
-        Mobile number
+      </Field>
+      <Field label="Mobile number" icon={Phone}>
         <input name="phone" required type="tel" inputMode="tel" autoComplete="tel" className={field} placeholder="10-digit mobile" />
-      </label>
-      <label className="text-[0.92rem] font-semibold">
-        Email <span className="font-normal text-muted">(optional)</span>
+      </Field>
+      <Field label="Email" optional icon={Mail}>
         <input name="email" type="email" autoComplete="email" className={field} placeholder="you@example.com" />
-      </label>
-      <label className="text-[0.92rem] font-semibold">
-        Preferred date <span className="font-normal text-muted">(optional)</span>
+      </Field>
+      <Field label="Preferred date" optional icon={CalendarDays}>
         <input name="date" type="date" min={today} className={field} />
-      </label>
+      </Field>
 
       <fieldset className="sm:col-span-2">
-        <legend className="text-[0.92rem] font-semibold">Hospital</legend>
-        <div className="mt-2 grid gap-3 sm:grid-cols-2">
+        <legend className={labelText}>Hospital</legend>
+        <div className="mt-2 flex flex-wrap gap-3">
           {locations.map((l, i) => (
             <label
               key={l.id}
-              className="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-white p-4 transition-colors has-[:checked]:border-accent has-[:checked]:bg-brand-soft"
+              className="flex cursor-pointer items-center gap-3 rounded-full border border-line px-4 py-2.5 transition-colors hover:border-brand-soft-strong has-[:checked]:border-brand has-[:checked]:bg-brand has-[:checked]:text-white has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-accent/25"
             >
               <input
                 type="radio"
                 name="location"
                 value={l.id}
                 defaultChecked={defaultLocation ? defaultLocation === l.id : i === 0}
-                className="mt-1 size-4 accent-[var(--color-accent)]"
+                className="peer sr-only"
               />
-              <span>
-                <span className="block font-semibold leading-snug">{l.shortName}</span>
-                <span className="block text-[0.85rem] text-muted">{l.area}</span>
+              <Hospital className="size-4.5 shrink-0" aria-hidden="true" />
+              <span className="text-[0.95rem] font-semibold leading-tight">
+                {l.shortName} <span className="font-normal opacity-75">· {l.area}</span>
               </span>
             </label>
           ))}
         </div>
       </fieldset>
 
-      <label className="text-[0.92rem] font-semibold sm:col-span-2">
-        Reason for visit
-        <select name="concern" required defaultValue="" className={cn(field, "appearance-none")}>
+      <Field label="Reason for visit" icon={Stethoscope} className="sm:col-span-2">
+        <select name="concern" required defaultValue="" className={cn(field, "appearance-none pr-11")}>
           <option value="" disabled>
             Choose the closest match
           </option>
@@ -133,18 +176,18 @@ export function AppointmentForm({ defaultLocation }: { defaultLocation?: string 
             </option>
           ))}
         </select>
-      </label>
+        <ChevronDown className="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2 text-muted" aria-hidden="true" />
+      </Field>
 
-      <label className="text-[0.92rem] font-semibold sm:col-span-2">
-        Message <span className="font-normal text-muted">(optional)</span>
+      <Field label="Message" optional icon={MessageSquareText} className="sm:col-span-2" iconTop>
         <textarea
           name="message"
           rows={4}
           maxLength={1000}
-          className={cn(field, "h-auto py-3")}
+          className={cn(field, "h-auto resize-none py-3.5")}
           placeholder="Briefly describe your symptoms. Please don't include detailed medical records."
         />
-      </label>
+      </Field>
 
       {status.kind === "error" && (
         <p role="alert" className="rounded-xl bg-brand-soft px-4 py-3 text-[0.95rem] font-medium text-accent-deep sm:col-span-2">
@@ -152,14 +195,15 @@ export function AppointmentForm({ defaultLocation }: { defaultLocation?: string 
         </p>
       )}
 
-      <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <p id="form-note" className="max-w-sm text-[0.85rem] text-muted">
-          This sends a request, not a confirmed booking. The clinic calls you back to confirm a time.
-        </p>
-        <button type="submit" disabled={status.kind === "sending"} className={buttonClasses({ size: "lg" })}>
+      <div className="sm:col-span-2">
+        <button type="submit" disabled={status.kind === "sending"} className={buttonClasses({ size: "lg", className: "w-full" })}>
           {status.kind === "sending" ? <Loader2 className="size-5 animate-spin" aria-hidden="true" /> : <Send className="size-5" aria-hidden="true" />}
           {status.kind === "sending" ? "Sending request" : "Request appointment"}
         </button>
+        <p id="form-note" className="mt-3 flex items-center justify-center gap-2 text-center text-[0.85rem] text-muted">
+          <ShieldCheck className="size-4 shrink-0 text-accent-deep" aria-hidden="true" />
+          This sends a request, not a confirmed booking. The clinic calls you back to confirm a time.
+        </p>
       </div>
     </form>
   );

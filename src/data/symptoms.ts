@@ -30,7 +30,7 @@ export const symptoms: Symptom[] = [
     short: "Yellow eyes or skin",
     explainer:
       "Jaundice means bilirubin is building up, because the liver is inflamed or the bile duct is blocked, for example by a stone. Blood tests and a scan usually show which, and a blocked duct can often be cleared endoscopically.",
-    conditions: ["bile-duct-stones-jaundice", "cirrhosis-hepatitis"],
+    conditions: ["bile-duct-stones-jaundice", "pancreatic-biliary-tumours", "cirrhosis-hepatitis"],
     procedures: ["ercp", "endoscopic-ultrasound", "stenting-dilatation"],
     urgent: "Jaundice with fever, shivering or severe pain needs the emergency department the same day.",
   },
@@ -70,7 +70,7 @@ export const symptoms: Symptom[] = [
     explainer:
       "Diarrhoea that keeps returning, blood or mucus in the stool, or a lasting change in bowel habit can point to inflammatory bowel disease, polyps or other bowel problems. A colonoscopy often gives the answer.",
     conditions: ["inflammatory-bowel-disease", "ibs-constipation-bowel-habits"],
-    procedures: ["colonoscopy", "emr-polypectomy", "double-balloon-enteroscopy"],
+    procedures: ["colonoscopy", "endoscopic-mucosal-resection", "double-balloon-enteroscopy"],
     urgent: "Heavy bleeding, black stools or feeling faint needs the emergency department.",
   },
   {

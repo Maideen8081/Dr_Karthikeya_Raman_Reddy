@@ -7,8 +7,6 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
-    // YouTube thumbnails for the doctor's CARE Hospitals videos.
-    remotePatterns: [new URL("https://i.ytimg.com/vi/**")],
     // 90 keeps the doctor portrait sharp.
     qualities: [75, 90],
   },
@@ -18,6 +16,8 @@ const nextConfig: NextConfig = {
       { source: "/advanced-endoscopy", destination: "/procedures", permanent: true },
       { source: "/appointment", destination: "/contact#appointment", permanent: true },
       { source: "/locations", destination: "/contact#locations", permanent: false },
+      // EMR page slug, renamed so it no longer duplicates colonoscopy & polypectomy.
+      { source: "/procedures/emr-polypectomy", destination: "/procedures/endoscopic-mucosal-resection", permanent: true },
     ];
   },
   async headers() {

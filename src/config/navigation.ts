@@ -16,6 +16,7 @@ export const mainNav: NavItem[] = [
     children: procedures.map((p) => ({ label: p.shortName, href: `/procedures/${p.slug}`, description: p.usedFor })),
   },
   { label: "Patient education", href: "/patient-education" },
+  { label: "Media", href: "/media" },
   { label: "Contact Us", href: "/contact" },
 ];
 
@@ -25,6 +26,7 @@ export const footerNav = {
     { label: "Conditions", href: "/conditions" },
     { label: "Procedures", href: "/procedures" },
     { label: "Patient education", href: "/patient-education" },
+    { label: "Media", href: "/media" },
     { label: "Book an appointment", href: "/contact#appointment" },
     { label: "Locations & timings", href: "/contact#locations" },
   ],

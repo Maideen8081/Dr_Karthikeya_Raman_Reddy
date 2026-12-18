@@ -22,9 +22,14 @@ export const contactPage = {
     intro: "Find the doctor at CARE Hospitals, HITEC City or Shreshta Sunrise Hospital, Shamshabad, with directions from wherever you are.",
   },
   booking: {
-    intro:
-      "Consultations are at CARE Hospitals, HITEC City, Monday to Saturday, and at Shreshta Sunrise Hospital, Shamshabad, by prior appointment. Request a time online or call, and bring your previous reports, scans and medicine list.",
-    formIntro: "Takes under a minute. The clinic calls you back to confirm a time.",
-    confirmNote: "The clinic calls you back to confirm your time",
+    title: "Book an appointment",
+    /** Cut-out photo beside the form. Source: Pexels photo 5214958 (Pexels licence, free for commercial use), background
+     * removed. Must stay a licensed stock image, never one taken from another site. */
+    image: {
+      src: "/images/contact/nurse.webp",
+      alt: "Smiling medical staff member in a white coat holding a clipboard",
+      width: 1079,
+      height: 1520,
+    } as { src: string; alt: string; width: number; height: number } | null,
   },
 } as const;

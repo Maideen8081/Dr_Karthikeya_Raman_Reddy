@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowUpRight, CalendarCheck, Check, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { locations } from "@/data/locations";
+import { hoursSummary } from "@/lib/hours";
 import { ButtonLink } from "@/components/ui/Button";
 
 export type DetailBlock = { title: string; items?: string[]; paragraphs?: string[] };
@@ -64,10 +66,14 @@ export function DetailLayout({
 
           <div className="rounded-[var(--radius-card)] border border-line bg-white p-6 shadow-lift">
             <h2 className="font-display text-xl font-semibold">Talk to Dr Karthikeya</h2>
-            <p className="mt-2 text-[0.95rem] text-muted">
-              CARE Hospitals, HITEC City: Monday to Saturday, 10 AM – 4 PM. Shreshta Sunrise Hospital, Shamshabad: mornings
-              and evenings.
-            </p>
+            <ul className="mt-3 grid gap-3 text-[0.95rem] text-muted">
+              {locations.map((l) => (
+                <li key={l.id}>
+                  <span className="block font-semibold text-ink-soft">{l.name}</span>
+                  {hoursSummary(l.hours.filter((h) => h.time !== "Closed")).join(" · ")}
+                </li>
+              ))}
+            </ul>
             <div className="mt-6 grid gap-3">
               <ButtonLink href="/contact#appointment" icon={<CalendarCheck className="size-4" aria-hidden="true" />}>
                 Book appointment

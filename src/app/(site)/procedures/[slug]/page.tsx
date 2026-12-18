@@ -7,7 +7,6 @@ import { JsonLd, medicalPageSchema } from "@/lib/jsonld";
 import { PageHero } from "@/components/sections/shared/PageHero";
 import { DetailLayout } from "@/components/sections/shared/DetailLayout";
 import { FaqSection } from "@/components/sections/shared/FaqSection";
-import { CtaBand } from "@/components/sections/shared/CtaBand";
 
 export const dynamicParams = false;
 
@@ -59,7 +58,7 @@ export default async function ProcedurePage({ params }: PageProps<"/procedures/[
           { title: "How to prepare", items: p.preparation },
           { title: "During the procedure", items: p.duringProcedure },
           { title: "Recovery", items: p.recovery },
-          { title: "Risks", paragraphs: [p.risks] },
+          { title: "Risks and alternatives", paragraphs: [p.risks, p.alternatives] },
         ]}
         notice={{
           title: "Before you book",
@@ -69,7 +68,6 @@ export default async function ProcedurePage({ params }: PageProps<"/procedures/[
         relatedTitle="Conditions it helps with"
       />
       <FaqSection faqs={p.faqs} title={`Questions about ${p.shortName}`} />
-      <CtaBand />
       <JsonLd data={medicalPageSchema({ name: p.name, description: p.summary, path, kind: "procedure" })} />
     </>
   );

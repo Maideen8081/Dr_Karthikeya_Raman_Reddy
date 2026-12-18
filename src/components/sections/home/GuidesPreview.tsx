@@ -26,7 +26,7 @@ export function GuidesPreview() {
             intro="Plain-language guides on your first consultation, endoscopy tests and fatty liver care, checked against NHS and NIDDK patient information."
           />
           <ButtonLink href="/patient-education" variant="light" className="shrink-0">
-            All guides and videos
+            All patient guides
           </ButtonLink>
         </div>
 

@@ -71,11 +71,15 @@ export type AboutSlide = {
   title: string;
   /** Shown under the title, e.g. the doctor's role at that hospital. */
   role?: string;
-  /**
-   * `position` is a CSS object-position, to keep the subject in frame when the photo is cropped.
-   * `fit: "contain"` shows a cut-out portrait whole, standing on the tinted panel.
-   */
-  image: { src: string; alt: string; position?: string; fit?: "cover" | "contain" };
+  /** Image bounds in the shared frame's SVG coordinates. */
+  image: {
+    src: string;
+    alt: string;
+    bounds: { x: number; y: number; width: number; height: number };
+    cutout?: boolean;
+  };
+  /** Smaller photo overlapping the bottom-left corner of the main one. */
+  inset: { src: string; alt: string; position?: string };
   paragraphs: string[];
 };
 
@@ -88,7 +92,8 @@ export const aboutSlides: AboutSlide[] = [
     id: "about",
     kicker: "About the doctor",
     title: "Dr B Karthikeya Raman Reddy",
-    image: { src: "/images/doctor/about-portrait.webp", alt: "Dr B Karthikeya Raman Reddy standing with arms folded in a clinic", position: "50% 12%" },
+    image: { src: "/images/doctor/about-portrait.webp", alt: "Dr B Karthikeya Raman Reddy standing with arms folded in a clinic", bounds: { x: 57, y: 251, width: 630, height: 788 } },
+    inset: { src: "/images/guides/consultation-8413178.webp", alt: "Doctor taking notes during a consultation", position: "50% 40%" },
     paragraphs: [
       biography[0],
       "Before his current roles he was a consultant gastroenterologist at Kamineni Hospitals, LB Nagar (2022 to 2023) and a consultant gastroenterologist and hepatologist at Yashoda Hospitals, Malakpet (2023 to 2025). He is a member of the Indian Society of Gastroenterology (ISG) and the Society of Gastrointestinal Endoscopy of India (SGEI).",
@@ -99,7 +104,8 @@ export const aboutSlides: AboutSlide[] = [
     kicker: "CARE Hospitals, HITEC City",
     title: "Consultant at CARE Hospitals",
     role: "Consultant Gastroenterologist & Hepatologist, since 2025",
-    image: { src: "/images/care-hitec-city.png", alt: "CARE Hospitals building in HITEC City, Hyderabad", position: "22% 50%" },
+    image: { src: "/images/care-hitec-city.png", alt: "CARE Hospitals building in HITEC City, Hyderabad", bounds: { x: -80, y: 245, width: 1550, height: 771 } },
+    inset: { src: "/images/guides/endoscopy-room.webp", alt: "Endoscopy suite with the endoscope tower beside the patient couch" },
     paragraphs: [
       "He joined CARE Hospitals, HITEC City, in 2025 as a consultant gastroenterologist and hepatologist. It is his main practice, where he sees outpatients Monday to Saturday and carries out diagnostic and advanced therapeutic endoscopy.",
       "Endoscopy and other procedure slots are booked separately, after the consultation.",
@@ -110,7 +116,8 @@ export const aboutSlides: AboutSlide[] = [
     kicker: "Shreshta Sunrise Hospital, Shamshabad",
     title: "Visiting consultant at Shreshta Sunrise",
     role: "Visiting Consultant, Gastroenterology & Hepatology",
-    image: { src: "/images/doctor/profile-portrait.webp", alt: "Dr B Karthikeya Raman Reddy in a white coat with a stethoscope", position: "50% 100%", fit: "contain" },
+    image: { src: "/images/doctor/profile-portrait.webp", alt: "Dr B Karthikeya Raman Reddy in a white coat with a stethoscope", bounds: { x: 42, y: 195, width: 755, height: 826 }, cutout: true },
+    inset: { src: "/images/guides/consultation-room.webp", alt: "Bright consultation room with a desk and two chairs" },
     paragraphs: [
       "For patients in Shamshabad and south Hyderabad, he consults as a visiting specialist at Shreshta Sunrise Hospital on the Hyderabad–Bengaluru Highway, with morning and evening clinics. Consultation days vary, so call before you travel.",
     ],

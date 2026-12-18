@@ -62,6 +62,8 @@ export type Procedure = {
   duringProcedure: string[];
   recovery: string[];
   risks: string;
+  /** Other tests or treatments that may be considered instead. */
+  alternatives: string;
   relatedConditions: string[];
   faqs: Faq[];
 };
@@ -75,8 +77,29 @@ export type DoctorVideo = {
   source: string;
 };
 
+/** A video on the Media page: a YouTube video or a file served from /public. */
+export type MediaVideo = {
+  id: string;
+  title: string;
+  summary: string;
+  /** Short label, e.g. "Fatty liver". */
+  tag: string;
+  thumbnail: string;
+  /** Vertical video: shown uncropped in the 16:9 player. */
+  portrait?: boolean;
+} & ({ kind: "youtube"; youtubeId: string } | { kind: "file"; src: string });
+
+export type InstagramPost = {
+  /** Public post or reel URL. */
+  url: string;
+  /** Short description, used as the embed's accessible title. */
+  title: string;
+};
+
 export type Guide = {
   slug: string;
+  /** Short subject label shown on the guide card, e.g. "Endoscopy". */
+  category: string;
   title: string;
   excerpt: string;
   readMinutes: number;

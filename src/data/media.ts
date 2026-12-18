@@ -1,43 +1,4 @@
-import type { DoctorVideo, Guide } from "@/types";
-
-/** The doctor's own introduction video (vertical, 1 min 27 s). */
-export const introVideo = {
-  src: "/videos/dr-karthik-introduction.mp4",
-  poster: "/images/doctor/intro-video-poster.webp",
-  title: "Meet Dr Karthikeya",
-  duration: "1 min 27 s",
-};
-
-/** Patient-education videos featuring the doctor, published by CARE Hospitals. */
-export const doctorVideos: DoctorVideo[] = [
-  {
-    youtubeId: "Qxhk851QKgo",
-    title: "Is fatty liver a significant problem?",
-    summary:
-      "Why fatty liver found on a routine ultrasound deserves a proper medical evaluation rather than being dismissed.",
-    takeaway: "Early fatty liver rarely causes pain, so a scan finding is the right moment to act.",
-    thumbnail: "/images/videos/fatty-liver-problem.webp",
-    source: "CARE Hospitals",
-  },
-  {
-    youtubeId: "GAvNw0T6sfs",
-    title: "How do you treat fatty liver?",
-    summary:
-      "Nutrition, steady weight loss, control of metabolic risk factors and structured follow-up in fatty liver care.",
-    takeaway: "Sustained diet change, activity and weight stability are the foundation of treatment.",
-    thumbnail: "/images/videos/fatty-liver-treatment.webp",
-    source: "CARE Hospitals",
-  },
-  {
-    youtubeId: "hD9l8YC-pE0",
-    title: "What are the types of fatty liver?",
-    summary:
-      "The difference between metabolic fatty liver (MASLD) and alcohol-related fatty liver, and why it changes the plan.",
-    takeaway: "Knowing the type of fatty liver sets the right treatment and follow-up.",
-    thumbnail: "/images/videos/fatty-liver-types.webp",
-    source: "CARE Hospitals",
-  },
-];
+import type { Guide } from "@/types";
 
 /** Patient guides, checked against NHS and NIDDK patient information (linked on each guide). */
 const nhsGastroscopy = { label: "NHS: Gastroscopy", url: "https://www.nhs.uk/tests-and-treatments/gastroscopy/" };
@@ -55,6 +16,7 @@ const niddkFattyLiver = { label: "NIDDK: NAFLD and NASH", url: "https://www.nidd
 export const guides: Guide[] = [
   {
     slug: "your-first-gastroenterology-consultation",
+    category: "Your visit",
     title: "What happens at your first gastroenterology consultation",
     excerpt:
       "What to bring, what you will be asked, and how the doctor decides whether you need a test at all.",
@@ -87,6 +49,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "endoscopy-eus-ercp-differences",
+    category: "Endoscopy",
     title: "Endoscopy, EUS and ERCP: how they differ",
     excerpt:
       "Three procedures that look similar from the outside but answer very different questions.",
@@ -97,7 +60,6 @@ export const guides: Guide[] = [
         heading: "Upper GI endoscopy (gastroscopy)",
         body: [
           "A thin, flexible tube with a camera looks at the food pipe, stomach and the first part of the small intestine. It is used for indigestion, difficulty swallowing, stomach pain, vomiting blood or black stools, and can also take biopsies, stop bleeding or widen a narrowing.",
-          "The test itself usually takes 15 to 45 minutes.",
         ],
       },
       {
@@ -119,6 +81,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "understanding-fatty-liver",
+    category: "Liver",
     title: "Understanding fatty liver and its follow-up",
     excerpt:
       "Why an ultrasound grade is only the first clue, and how fibrosis checks guide your care.",
@@ -155,6 +118,7 @@ export const guides: Guide[] = [
   },
   {
     slug: "preparing-for-endoscopy",
+    category: "Endoscopy",
     title: "Preparing for an endoscopy or colonoscopy",
     excerpt:
       "Fasting, bowel preparation, medicines and what to expect on the day.",
@@ -188,3 +152,4 @@ export const guides: Guide[] = [
 ];
 
 export const getGuide = (slug: string) => guides.find((g) => g.slug === slug);
+

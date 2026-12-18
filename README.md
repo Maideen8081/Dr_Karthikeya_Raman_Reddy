@@ -30,7 +30,7 @@ src/
 │   │   ├── layout.tsx
 │   │   ├── page.tsx            home
 │   │   ├── about/
-│   │   ├── conditions/         index + [slug] (8 conditions)
+│   │   ├── conditions/         index + [slug] (9 conditions)
 │   │   ├── procedures/         index + [slug] (10 procedures)
 │   │   ├── patient-education/  index + [slug] (4 guides) + videos
 │   │   ├── contact/            timings, booking form, maps
