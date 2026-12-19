@@ -4,7 +4,7 @@ import "./header.css";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { CalendarDays, ChevronDown, Hospital, Mail, MapPin, Menu, Phone, X } from "lucide-react";
+import { CalendarDays, ChevronDown, Menu, X } from "lucide-react";
 import { mainNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { Logo } from "@/components/ui/Logo";
@@ -58,17 +58,10 @@ export function Header() {
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
-  const { contact } = siteConfig;
-  const shortcuts = [
-    { icon: Phone, href: contact.phoneHref, label: `Call ${contact.phone}` },
-    { icon: Mail, href: contact.emailHref, label: `Email ${contact.email}` },
-    { icon: Hospital, href: contact.careBookingPhoneHref, label: `Hospital booking ${contact.careBookingPhone}` },
-    { icon: MapPin, href: "/contact#locations", label: "Locations and timings" },
-  ];
 
   return (
     <header className="practice-header sticky top-0 z-50 bg-white shadow-[0_2px_6px_rgb(25_34_115/0.12)]">
-      <div className="relative mx-auto flex h-20 w-[94%] max-w-[1509px] items-center justify-between gap-3 xl:h-[102px]">
+      <div className="relative mx-auto flex h-20 w-[calc(100%-2*var(--spacing-gutter))] max-w-(--container-frame) items-center justify-between gap-3 xl:h-[102px]">
         <div className="xl:w-[163px] xl:shrink-0">
           <Logo className={cn("header-logo", !scrolled && "header-logo-expanded")} />
         </div>
@@ -138,21 +131,13 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2 xl:mr-1 xl:ml-[clamp(0rem,calc(28vw-350px),142px)] xl:gap-6 2xl:gap-[50px]">
+        <div className="flex items-center gap-2 xl:mr-0 xl:ml-4 xl:gap-6">
           <Link
             href="/contact#appointment"
             className="hidden h-[46px] w-[190px] items-center justify-center rounded-full bg-linear-to-r from-brand to-accent-deep font-semibold text-white shadow-brand transition-[filter,box-shadow] hover:brightness-110 sm:flex"
           >
             <CalendarDays size={21} aria-hidden="true" /> Book Appointment
           </Link>
-          <div className="hidden gap-2 2xl:flex">
-            {shortcuts.map(({ icon: Icon, href, label }) => (
-              <a key={href} href={href} title={label} aria-label={label}
-                className="grid size-[30px] place-items-center rounded-full bg-brand text-white transition-colors hover:bg-accent-deep">
-                <Icon className="size-4" aria-hidden="true" />
-              </a>
-            ))}
-          </div>
           <button
             type="button"
             className="grid size-11 place-items-center rounded-full border border-line xl:hidden"

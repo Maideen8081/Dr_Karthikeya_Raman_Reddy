@@ -2,14 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { procedures } from "@/data/procedures";
+import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
 import { PageHero } from "@/components/sections/shared/PageHero";
 import { CtaBand } from "@/components/sections/shared/CtaBand";
 
 export const metadata = pageMetadata({
   title: "Endoscopy and procedures",
-  description:
-    "Upper GI endoscopy, colonoscopy, ERCP, endoscopic ultrasound (EUS), POEM, variceal band ligation, EMR, stenting, manometry and enteroscopy with Dr B Karthikeya Raman Reddy in Hyderabad.",
+  description: `Upper GI endoscopy, colonoscopy, ERCP, EUS, POEM, variceal banding, EMR, stenting, manometry and enteroscopy with ${siteConfig.shortName} in ${siteConfig.address.locality}.`,
   path: "/procedures",
   image: "/images/procedures/ercp.webp",
 });
@@ -23,7 +23,7 @@ export default function ProceduresPage() {
         image={{ src: "/images/procedures/eus.webp", alt: "Illustration of endoscopic ultrasound near the pancreas" }}
         breadcrumbs={[
           { name: "Home", path: "/" },
-          { name: "Procedures", path: "/procedures" },
+          { name: "Advanced Endoscopy", path: "/procedures" },
         ]}
       />
 

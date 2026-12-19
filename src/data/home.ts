@@ -1,20 +1,12 @@
 import { siteConfig } from "@/config/site";
 import { procedures } from "@/data/procedures";
 
-export const homeHero = {
-  kicker: "Digestive, liver and pancreas care in Hyderabad",
-  name: siteConfig.name,
-  designation: siteConfig.doctor.designation,
-  subDesignation: siteConfig.doctor.subDesignation,
-  qualifications: siteConfig.doctor.qualifications,
-};
-
-export const endoscopySlide = {
-  intro: "Advanced",
-  title: "Therapeutic Endoscopy",
+// Home hero copy: the "Home page" section of the doctor's website brief (Dr-Karthikeya-Website-Information, Dec 2026).
+export const heroContent = {
+  title: "Gastroenterology and Advanced Endoscopy",
   location: `in ${siteConfig.address.locality}`,
-  highlight: `${siteConfig.doctor.experienceYears} years in gastroenterology`,
-  caption: siteConfig.name,
+  intro:
+    "Digestive, liver and pancreatic care, with diagnostic and therapeutic endoscopic procedures. Consultations at HITEC City and Shamshabad.",
 };
 
 export type Achievement = {
@@ -55,15 +47,4 @@ export const achievements: Achievement[] = [
     detail: siteConfig.doctor.languages.join(", "),
     icon: "languages",
   },
-];
-
-export const careAreas = [
-  { name: "Gastroenterology", badge: "Gastroenterology Expertise", href: "/conditions" },
-  { name: "Hepatology & Liver Care", badge: "Liver Care", href: "/conditions/fatty-liver" },
-  { name: "Pancreatic Diseases", badge: "Pancreas Care", href: "/conditions/pancreatitis-pancreatic-cysts" },
-  { name: "Bile Duct & Jaundice", href: "/conditions/bile-duct-stones-jaundice" },
-  { name: "Inflammatory Bowel Disease", href: "/conditions/inflammatory-bowel-disease" },
-  { name: "Therapeutic Endoscopy & ERCP", badge: "Advanced Endoscopy", href: "/procedures/ercp" },
-  { name: "Endoscopic Ultrasound (EUS)", href: "/procedures/endoscopic-ultrasound" },
-  { name: "GI Motility & POEM", href: "/procedures/poem" },
 ];

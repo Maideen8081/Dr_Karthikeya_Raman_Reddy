@@ -7,9 +7,10 @@ export const siteConfig = {
   shortName: "Dr Karthikeya",
   specialty: "Gastroenterology & Hepatology",
   brand: "Dr Karthikeya · Gastro & Liver Care",
-  title: "Dr B Karthikeya Raman Reddy | Gastroenterologist & Hepatologist in Hyderabad",
+  // Home title and description as suggested in the doctor's website brief (kept short enough for search results).
+  title: "Dr B Karthikeya Raman Reddy | Gastroenterologist in Hyderabad",
   description:
-    "Consultant gastroenterologist, hepatologist and advanced therapeutic endoscopist in Hyderabad. Consultations for digestive, liver, pancreas and bile duct conditions at CARE Hospitals, HITEC City and Shreshta Sunrise Hospital, Shamshabad.",
+    "Gastroenterology consultations with Dr B Karthikeya Raman Reddy at HITEC City and Shamshabad. Explore areas of care, advanced endoscopy and appointment details.",
 
   doctor: {
     designation: "Consultant Gastroenterologist & Hepatologist",
@@ -23,7 +24,6 @@ export const siteConfig = {
       "Society of Gastrointestinal Endoscopy of India (SGEI)",
     ],
     photo: "/images/doctor/hero-portrait.webp",
-    headerPhoto: "/images/doctor/header-portrait.png",
     careProfileUrl:
       "https://www.carehospitals.com/doctor/hyderabad/hitec-city/karthikeya-raman-reddy-gastroenterologist",
   },

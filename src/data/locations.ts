@@ -46,6 +46,8 @@ export const locations: Location[] = [
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Shreshta+Sunrise+Hospital+Madhura+Nagar+Shamshabad+501218",
     mapEmbedQuery: "Madhura Nagar Shamshabad Hyderabad 501218",
+    // Photo supplied by the site owner (19 Dec 2026).
+    image: { src: "/images/sunrise-shamshabad.webp", alt: "Shreshta Sunrise Hospital building and entrance, Shamshabad" },
   },
 ];
 

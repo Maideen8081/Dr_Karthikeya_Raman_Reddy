@@ -7,7 +7,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 export function GoogleReviews() {
   return (
     <section className="section-y bg-white" aria-labelledby="reviews-title">
-      <div className="mx-auto w-full max-w-[95rem] px-[clamp(1.25rem,4vw,2.5rem)]">
+      <div className="container-site">
         <div className="text-center">
           <Eyebrow>Patient reviews</Eyebrow>
           <h2 id="reviews-title" className="type-h2 mt-2 text-brand">

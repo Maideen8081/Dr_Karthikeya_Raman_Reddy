@@ -2,15 +2,16 @@
 .practice-header > div:first-child > div:last-child > a { background:var(--color-brand); gap:.55em; }
 .type-nav { font-size:clamp(.91rem,1vw,1.125rem); font-weight:700; line-height:1.4; }
 @media(min-width:80rem) {
-  .practice-header > div:first-child { height:clamp(72px,4.8vw,88px); width:88%; max-width:none; }
-  .practice-header > div:first-child > div:first-child { width:172px; }
+  .practice-header > div:first-child { height:clamp(72px,4.8vw,88px); }
+  /* Fixed logo slot, wide enough for the one-line compact logo, so the menu never moves or slides under it. */
+  .practice-header > div:first-child > div:first-child { width:262px; }
   .practice-header nav { margin:auto; }
-  .practice-header nav > ul { gap:1.85vw; color:#080f40; }
+  /* Sizes stop growing at 1440px, where the page frame reaches its 1280px cap, so the bar fits the frame. */
+  .practice-header nav > ul { gap:clamp(.85rem,1.1vw,1rem); color:#080f40; }
+  .practice-header .type-nav { font-size:clamp(.91rem,1.05vw,.95rem); }
   .type-nav[aria-current] { padding:.55em 1.25em; background:#eaebff; border-radius:3em; }
-  .practice-header > div:first-child > div:last-child { margin:0; gap:1.3vw; }
-  .practice-header > div:first-child > div:last-child > a { width:13.3vw; font-size:.95vw; }
-  .practice-header a[title] { background:#e5e7fd; color:#112379; }
-  .practice-header a[title]:hover { background:#cdd4ff; }
+  .practice-header > div:first-child > div:last-child { margin:0; gap:1rem; }
+  .practice-header > div:first-child > div:last-child > a { width:190px; font-size:.92rem; }
 }
 @media (min-width: 80rem) {
   .header-logo {
@@ -63,9 +64,9 @@
   .header-logo-expanded svg { width: 30px; height: 30px; }
 }
 
-/* Compact (scrolled) logo on wide screens: sized to its content, so the name and the specialty each sit on
-   one line beside the icon. Below 114rem there is not room before the menu, and both wrap instead. */
-@media (min-width: 114rem) {
+/* Compact (scrolled) logo: the name and the specialty each sit on one line beside the icon, inside the
+   262px slot. (It used to wrap to four lines, or cover "Home" at 1824-1920px.) */
+@media (min-width: 80rem) {
   .header-logo:not(.header-logo-expanded) { width: auto; gap: 10px; }
   .header-logo:not(.header-logo-expanded) > span:last-child > span { white-space: nowrap; }
   .header-logo:not(.header-logo-expanded) > span:last-child > span:last-child { margin-top: 3px; font-size: 0.74rem; letter-spacing: .02em; }
@@ -82,6 +83,12 @@
   .header-logo-expanded { gap: 2px; }
   .header-logo-expanded > span:first-child { width: 36px; height: 36px; }
 }
-@media (min-width: 80rem) and (max-width: 85rem) {
-  .practice-header nav > ul { gap: 1.35vw; }
+/* Small laptops (1280-1439px): slightly smaller compact logo and button, so the logo, the seven menu items
+   and Book Appointment all fit on one row inside the page frame. */
+@media (min-width: 80rem) and (max-width: 89.99rem) {
+  .practice-header > div:first-child > div:first-child { width: 238px; }
+  .header-logo:not(.header-logo-expanded) > span:last-child > span:first-child { font-size: .9rem; }
+  .header-logo:not(.header-logo-expanded) > span:last-child > span:last-child { font-size: .68rem; }
+  .practice-header nav > ul { gap: .85rem; }
+  .practice-header > div:first-child > div:last-child > a { width: 172px; font-size: .85rem; }
 }

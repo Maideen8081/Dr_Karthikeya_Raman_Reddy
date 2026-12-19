@@ -27,8 +27,8 @@ export function AboutIntro() {
 
   return (
     <section
-      // Less top padding: it follows Our specialities directly.
-      className="bg-white pb-[clamp(4.5rem,3rem+5vw,8rem)] pt-10 lg:pt-12"
+      // Follows the hero and its "At a glance" bar.
+      className="bg-white pb-[clamp(3rem,2rem+3vw,5rem)] pt-[clamp(3rem,2rem+3vw,5rem)]"
       aria-labelledby="about-title"
       aria-roledescription="carousel"
       onMouseEnter={() => setPaused(true)}
@@ -39,7 +39,7 @@ export function AboutIntro() {
       }}
     >
       <h2 id="about-title" className="sr-only">About the doctor</h2>
-      <div className="mx-auto grid w-full max-w-[95rem] px-[clamp(1.25rem,4vw,2.5rem)]">
+      <div className="container-site grid">
         {aboutSlides.map((slide, i) => {
           const on = i === active;
           return (

@@ -84,7 +84,7 @@ export type AboutSlide = {
 };
 
 /**
- * Home-page About slider: the doctor, then each hospital with his role and specialist work there.
+ * Home-page About slider, after the hero: the doctor, then each hospital with his role and work there.
  * Built only from the CARE profile facts above and src/data/locations.ts.
  */
 export const aboutSlides: AboutSlide[] = [

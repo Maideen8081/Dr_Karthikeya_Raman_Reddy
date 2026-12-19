@@ -1,13 +1,13 @@
 import { ShieldCheck } from "lucide-react";
 import { guides } from "@/data/media";
+import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd, breadcrumbSchema } from "@/lib/jsonld";
 import { GuideCard } from "@/components/sections/education/GuideCard";
 
 export const metadata = pageMetadata({
   title: "Patient education",
-  description:
-    "Plain-language guides from Dr B Karthikeya Raman Reddy on your first consultation, endoscopy, EUS and ERCP, and fatty liver.",
+  description: `Plain-language guides from ${siteConfig.shortName} on your first consultation, endoscopy, EUS and ERCP, fatty liver, and preparing for an endoscopy.`,
   path: "/patient-education",
 });
 

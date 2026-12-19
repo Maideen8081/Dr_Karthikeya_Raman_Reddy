@@ -4,9 +4,8 @@ import { getCondition } from "@/data/conditions";
 import { getProcedure, procedures } from "@/data/procedures";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd, medicalPageSchema } from "@/lib/jsonld";
-import { PageHero } from "@/components/sections/shared/PageHero";
-import { DetailLayout } from "@/components/sections/shared/DetailLayout";
-import { FaqSection } from "@/components/sections/shared/FaqSection";
+import { locations } from "@/data/locations";
+import { ArticleDetail, type ArticleFact } from "@/components/sections/shared/article/ArticleDetail";
 
 export const dynamicParams = false;
 
@@ -33,27 +32,32 @@ export default async function ProcedurePage({ params }: PageProps<"/procedures/[
   const p = getProcedure(slug);
   if (!p) notFound();
 
-  const related = p.relatedConditions
-    .map(getCondition)
-    .filter((c) => c !== undefined)
-    .map((c) => ({ label: c.shortName, href: `/conditions/${c.slug}`, detail: c.group }));
+  const relatedConditions = p.relatedConditions.map(getCondition).filter((c) => c !== undefined);
+
+  // Two more procedures to read next: the ones that follow in the list.
+  const index = procedures.indexOf(p);
+  const keepReading = [...procedures.slice(index + 1), ...procedures.slice(0, index)].slice(0, 2);
+
+  const facts: ArticleFact[] = [
+    { label: "Used for", value: p.usedFor },
+    ...(relatedConditions.length
+      ? [{ label: "Helps with", value: relatedConditions.slice(0, 2).map((c) => c.shortName).join(", "), detail: relatedConditions.length > 2 ? `and ${relatedConditions.length - 2} more` : undefined }]
+      : []),
+    { label: "Consultations", value: `${locations.length} hospitals`, detail: locations.map((l) => l.area).join(" · ") },
+  ];
 
   const path = `/procedures/${p.slug}`;
   return (
     <>
-      <PageHero
+      <ArticleDetail
+        category="Advanced Endoscopy"
+        categoryHref="/procedures"
         title={p.name}
-        intro={p.summary}
+        lead={p.summary}
         image={p.image}
-        breadcrumbs={[
-          { name: "Home", path: "/" },
-          { name: "Procedures", path: "/procedures" },
-          { name: p.shortName, path },
-        ]}
-      />
-      <DetailLayout
-        overview={p.overview}
-        blocks={[
+        facts={facts}
+        sections={[
+          { title: "Overview", paragraphs: p.overview },
           { title: "When it is advised", items: p.whenConsidered },
           { title: "How to prepare", items: p.preparation },
           { title: "During the procedure", items: p.duringProcedure },
@@ -64,10 +68,25 @@ export default async function ProcedurePage({ params }: PageProps<"/procedures/[
           title: "Before you book",
           body: "A procedure is scheduled after consultation. The hospital gives you written preparation instructions for your booking.",
         }}
-        related={related}
+        faqs={p.faqs}
+        related={relatedConditions.map((c) => ({ label: c.shortName, href: `/conditions/${c.slug}` }))}
         relatedTitle="Conditions it helps with"
+        bookingTitle="Planning a procedure?"
+        keepReading={keepReading.map((o) => ({
+          label: o.shortName,
+          href: `/procedures/${o.slug}`,
+          image: o.image,
+          category: "Advanced Endoscopy",
+          detail: o.usedFor,
+        }))}
+        keepReadingHref="/procedures"
+        keepReadingLabel="All procedures"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "Advanced Endoscopy", path: "/procedures" },
+          { name: p.shortName, path },
+        ]}
       />
-      <FaqSection faqs={p.faqs} title={`Questions about ${p.shortName}`} />
       <JsonLd data={medicalPageSchema({ name: p.name, description: p.summary, path, kind: "procedure" })} />
     </>
   );

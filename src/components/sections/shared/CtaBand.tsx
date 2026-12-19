@@ -1,5 +1,6 @@
 import { CalendarCheck, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { locations } from "@/data/locations";
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ParallaxBand } from "@/components/ui/ParallaxBand";
@@ -8,7 +9,7 @@ import { TractLine } from "@/components/ui/TractLine";
 /** Closing booking prompt over a fixed photo of the consultation room. */
 export function CtaBand({
   title = "Ready to talk about your symptoms?",
-  body = "Book at CARE Hospitals, HITEC City or Shreshta Sunrise Hospital, Shamshabad.",
+  body = `Book at ${locations.map((l) => l.name).join(" or ")}.`,
 }: {
   title?: string;
   body?: string;

@@ -8,7 +8,7 @@
 | Public email | karthikeyaraman.b@gmail.com | Form labels it an agency contact |
 | WhatsApp | Not shown | No patient WhatsApp number supplied |
 | Video consultations | "Not offered at present" | Unconfirmed |
-| Instagram / YouTube | Media page shows the intro video and 3 CARE Hospitals YouTube videos; Instagram section hidden | No confirmed account found. Add the profile URL to `instagramProfile` and post/reel URLs to `instagramPosts` in src/data/videos.ts |
+| Instagram / YouTube | Media page shows the intro video and all 15 YouTube videos found (his own channel @drkarthikeyaramanreddy, Sunrise Hospitals Shamshabad, CARE Hospitals, Volga Health); Instagram section hidden | No Instagram account found (searched Dec 2026). Ask the doctor for his handle. Add the profile URL to `instagramProfile` and post/reel URLs to `instagramPosts` in src/data/videos.ts |
 | Fees | "Desk will tell you" | Not supplied |
 | Procedures performed | Card hidden (`achievements` in src/data/home.ts, value null) | Need the doctor's own count, e.g. total endoscopies/ERCPs to date |
 | Patient reviews | Five real Google reviews on the home page (`src/data/reviews.ts`); hero card still hidden | Owner asked for them on 16 Dec 2026 (4.9 from 15 reviews). Refresh rating, count and reviews from the Google profile before launch |

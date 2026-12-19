@@ -36,7 +36,7 @@ export function Footer() {
           <LinkList items={footerNav.practice.map((l) => ({ href: l.href, label: l.label }))} />
         </FooterColumn>
 
-        <FooterColumn title="Procedures">
+        <FooterColumn title="Advanced Endoscopy">
           <LinkList
             columns
             items={procedures.map((p) => ({ href: `/procedures/${p.slug}`, label: p.shortName }))}

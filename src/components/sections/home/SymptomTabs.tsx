@@ -10,7 +10,6 @@ import {
   Eye,
   Flame,
   MoveVertical,
-  ScanLine,
   Siren,
   Stethoscope,
   Waves,
@@ -178,8 +177,14 @@ export function SymptomTabs({ symptoms }: { symptoms: ResolvedSymptom[] }) {
           </div>
         </div>
 
-        {/* Shared grid tracks reserve the tallest content in each row, including inactive panels. */}
         <div id="symptom-panel" aria-live="polite" inert={!open}>
+          <svg aria-hidden="true" width="0" height="0" className="absolute">
+            <defs>
+              <clipPath id="guide-curve" clipPathUnits="objectBoundingBox">
+                <path d="M0 1 C.22 .94 .18 .62 .31 .32 Q.43 0 .62 0 H1 V1 Z" />
+              </clipPath>
+            </defs>
+          </svg>
           {symptoms.map((s, i) => (
             <article key={s.id} aria-hidden={i !== active} inert={i !== active}>
               <div className="guide-overview">
@@ -187,13 +192,22 @@ export function SymptomTabs({ symptoms }: { symptoms: ResolvedSymptom[] }) {
                   <Image src={s.conditions[0].image.src} alt="" fill sizes="(min-width: 1100px) 32vw, 45vw" />
                 </div>
                 <div className="guide-copy">
-                  <p className="guide-count"><strong>{pad(i + 1)}</strong> / {pad(count)}</p>
-                  <h3 className="type-guide-title">{s.label}</h3>
+                  <p className="guide-count"><strong>{pad(i + 1)}</strong> / {pad(count)}
+                    <span className="guide-dots" aria-hidden="true">
+                      {symptoms.map((item, index) => <i key={item.id} className={index === i ? "current" : undefined} />)}
+                    </span>
+                  </p>
+                  <h3 className="type-guide-title">{s.label.slice(0, s.label.lastIndexOf(" "))} <span>{s.label.split(" ").at(-1)}</span></h3>
                   <p>{s.explainer}</p>
                 </div>
               </div>
               <div className="guide-tests">
-                <h4><ScanLine aria-hidden="true" /> Procedures used</h4>
+                <svg viewBox="0 0 80 80" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="3" y="6" width="52" height="43" rx="4" />
+                  <rect x="10" y="13" width="38" height="29" rx="1" />
+                  <path d="M26 18q-1 9 5 6c8-6 13 12 1 12q-10-3-12 2m4-17q6 11-5 11l-2 4M18 75C20 39 70 104 70 46V35m-5-15h10v13l-5 6-5-6zM68 20v-5h4v5" />
+                </svg>
+                <h4>Procedures used</h4>
                 <ul>{s.procedures.map(p => (
                   <li key={p.slug}>
                     <b>{p.name}</b>
@@ -202,7 +216,7 @@ export function SymptomTabs({ symptoms }: { symptoms: ResolvedSymptom[] }) {
                 ))}</ul>
               </div>
               <div className="guide-warning">
-                <h4><Siren aria-hidden="true" /> When to seek urgent care</h4>
+                <Siren aria-hidden="true" strokeWidth={1.5} /><h4>When to seek urgent care</h4>
                 {s.urgent ? <p>{s.urgent}</p> : (
                   <ul>{warningSigns.slice(0, 4).map(sign => <li key={sign.title}>{sign.title}</li>)}</ul>
                 )}

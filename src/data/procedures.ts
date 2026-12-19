@@ -13,7 +13,7 @@ export const procedures: Procedure[] = [
     usedFor: "Acidity, ulcers, swallowing problems, bleeding, biopsies",
     summary:
       "A thin flexible camera passed through the mouth to examine the food pipe, stomach and duodenum, and to take biopsies or treat problems.",
-    image: { src: "/images/procedures/endoscopy.webp", alt: "Flexible endoscope resting on a clinic table" },
+    image: { src: "/images/procedures/upper-gi.webp", alt: "Illustration of upper GI endoscopy treating a stomach ulcer: heat, injection, clips and spray" },
     overview: [
       "Upper GI endoscopy, also called OGD or gastroscopy, lets the doctor see the inner lining of the oesophagus, stomach and first part of the small intestine on a screen.",
       "It is the most common endoscopic test. Small biopsies can be taken painlessly, and many problems such as bleeding ulcers, varices or narrowings can be treated during the same procedure.",
@@ -58,7 +58,7 @@ export const procedures: Procedure[] = [
     usedFor: "Bleeding, bowel changes, IBD, polyp removal, screening",
     summary:
       "Examination of the large intestine with a flexible camera, with removal of polyps (polypectomy) and biopsies in the same sitting.",
-    image: { src: "/images/anatomy/colon.webp", alt: "Illustration of the large intestine" },
+    image: { src: "/images/procedures/colonoscopy.webp", alt: "Diagram of a colonoscopy: the colonoscope passed into the large bowel, with the image on a screen" },
     overview: [
       "Colonoscopy examines the full length of the large intestine and the end of the small intestine. It is the best test for finding the cause of rectal bleeding or changed bowel habits, and for diagnosing inflammatory bowel disease.",
       "Polyps are small growths that can turn into cancer over years. Removing them during colonoscopy (polypectomy) is one of the most effective ways to prevent bowel cancer.",
@@ -102,7 +102,7 @@ export const procedures: Procedure[] = [
     usedFor: "Bile duct stones, jaundice, strictures, biliary stenting",
     summary:
       "A specialised endoscopy combined with X-ray to clear bile duct stones, relieve jaundice and place stents, without surgery.",
-    image: { src: "/images/procedures/ercp.webp", alt: "Illustration of an endoscope reaching the bile duct and pancreas" },
+    image: { src: "/images/procedures/ercp-stones-diagram.webp", alt: "Illustration of ERCP: an endoscope in the duodenum with a balloon sweeping gallstones out of the bile duct" },
     overview: [
       "ERCP uses a side-viewing endoscope passed to the opening of the bile and pancreatic ducts in the duodenum. A fine tube is placed in the duct, contrast dye is injected and X-ray images guide the treatment.",
       "Through the scope, stones can be removed, narrowings can be opened with plastic or metal stents, and samples can be taken.",
@@ -149,7 +149,7 @@ export const procedures: Procedure[] = [
     usedFor: "Pancreas, bile duct, cysts, staging, guided drainage",
     summary:
       "An endoscope with an ultrasound probe at its tip, giving detailed images of the pancreas, bile ducts and gut wall, with guided sampling and drainage.",
-    image: { src: "/images/procedures/eus.webp", alt: "Illustration of endoscopic ultrasound waves around the pancreas" },
+    image: { src: "/images/procedures/eus-biopsy.webp", alt: "Illustration of endoscopic ultrasound with a fine needle taking a sample from the pancreas" },
     overview: [
       "Because the ultrasound probe sits right next to the organ being examined, EUS produces much sharper pictures of the pancreas and bile ducts than a scan through the skin.",
       "Diagnostic EUS finds small stones, assesses cysts and lumps, and stages some cancers. Therapeutic EUS can take needle samples, and drain fluid collections or blocked ducts.",
@@ -235,7 +235,7 @@ export const procedures: Procedure[] = [
     usedFor: "Varices in cirrhosis and portal hypertension",
     summary:
       "Small rubber bands placed on enlarged veins in the food pipe to stop or prevent bleeding in people with liver disease.",
-    image: { src: "/images/anatomy/liver-network.webp", alt: "Illustration of the liver and its blood vessels" },
+    image: { src: "/images/procedures/evl.webp", alt: "Illustration of rubber bands placed on oesophageal varices through an endoscope" },
     overview: [
       "In cirrhosis, raised pressure in the portal vein causes veins in the oesophagus to swell (varices). These can bleed suddenly and heavily.",
       "During endoscopy, small elastic bands are placed around the varices so they shrink and close. Several sessions a few weeks apart are often needed.",
@@ -267,7 +267,7 @@ export const procedures: Procedure[] = [
     usedFor: "Larger polyps and early flat lesions",
     summary:
       "Removal of larger polyps and early lesions from the lining of the gut through an endoscope, avoiding surgery in suitable cases.",
-    image: { src: "/images/anatomy/stomach.webp", alt: "Illustration of the stomach lining" },
+    image: { src: "/images/procedures/emr.webp", alt: "Four endoscopy views of EMR: a flat colon polyp, lifted with blue dye and removed" },
     overview: [
       "EMR lifts a lesion away from the deeper layers with an injection of fluid and then removes it with a snare. It is used for polyps and early lesions that are too large for simple polypectomy.",
     ],
@@ -289,7 +289,7 @@ export const procedures: Procedure[] = [
     usedFor: "Narrowings of the gut or bile duct, stuck food or objects",
     summary:
       "Opening narrowed segments with balloons or self-expanding metal stents, and removing swallowed objects or stuck food through an endoscope.",
-    image: { src: "/images/anatomy/oesophagus.webp", alt: "Illustration of the oesophagus" },
+    image: { src: "/images/procedures/dilation.webp", alt: "Illustration of a balloon passed through an endoscope to widen a narrowed oesophagus" },
     overview: [
       "Narrowings in the oesophagus, stomach outlet, intestine or bile duct can block the passage of food or bile. They can often be widened with a balloon or held open with a luminal or biliary metal stent.",
       "Food that is stuck or objects that have been swallowed can usually be removed endoscopically, avoiding surgery.",
@@ -315,7 +315,7 @@ export const procedures: Procedure[] = [
     usedFor: "Swallowing problems, achalasia, chronic constipation",
     summary:
       "Pressure measurements of the food pipe or the anal sphincter muscles, to diagnose motility disorders such as achalasia and pelvic floor problems.",
-    image: { src: "/images/guides/endoscopy-prep.webp", alt: "Clinical instrument on a desk beside patient notes" },
+    image: { src: "/images/procedures/manometry.webp", alt: "High-resolution oesophageal manometry pressure map, from the upper to the lower sphincter" },
     overview: [
       "Manometry uses a thin, flexible catheter with pressure sensors. In oesophageal manometry it is passed through the nose while you take small sips of water; in anorectal manometry it measures how the muscles of the back passage squeeze and relax.",
       "It does not need sedation and is the key test for achalasia and for constipation that has not improved with standard treatment.",
@@ -345,7 +345,7 @@ export const procedures: Procedure[] = [
     usedFor: "Small-bowel bleeding, Crohn's disease, small-bowel lesions",
     summary:
       "A long endoscope with balloons that reaches deep into the small intestine, beyond the range of standard endoscopy and colonoscopy.",
-    image: { src: "/images/anatomy/digestive.webp", alt: "Illustration of the small and large intestine" },
+    image: { src: "/images/procedures/enteroscopy.webp", alt: "Illustration of balloon enteroscopy through the mouth and from below to reach the small intestine" },
     overview: [
       "The small intestine is several metres long and hard to reach. Double-balloon enteroscopy uses balloons to pleat the bowel over the scope, allowing deep examination, biopsy and treatment.",
     ],

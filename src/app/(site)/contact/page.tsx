@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import { generalFaqs } from "@/data/faqs";
 import { contactPage } from "@/data/contact";
 import { locations } from "@/data/locations";
@@ -9,8 +10,7 @@ import { FaqSection } from "@/components/sections/shared/FaqSection";
 
 export const metadata = pageMetadata({
   title: "Book an appointment",
-  description:
-    "Book a consultation with Dr B Karthikeya Raman Reddy at CARE Hospitals, HITEC City (Mon–Sat, 10 AM – 4 PM) or Shreshta Sunrise Hospital, Shamshabad. Call +91 98850 30699.",
+  description: `Book a consultation with ${siteConfig.name} at ${locations.map((l) => l.name).join(" or ")}. Call ${siteConfig.contact.phone}.`,
   path: "/contact",
 });
 

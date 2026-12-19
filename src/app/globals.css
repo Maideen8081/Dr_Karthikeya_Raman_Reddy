@@ -32,6 +32,10 @@
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-playfair), ui-serif, Georgia, serif;
 
+  /* One page frame for every section, header and footer: the same left and right space on every screen. */
+  --spacing-gutter: clamp(1rem, 3vw, 2.5rem);
+  --container-frame: 80rem; /* content width cap (1280px); centred, so wide screens get equal side space */
+
   --radius-media: 1.75rem;
   --radius-card: 1.125rem;
 
@@ -63,6 +67,8 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    /* Nothing may widen the page past the screen (no sideways scroll on laptops). */
+    overflow-x: clip;
     scroll-padding-top: 6.5rem;
   }
   body {
@@ -120,11 +126,12 @@
 }
 
 @layer utilities {
+  /* The page frame: every section's content sits inside it, so left and right edges line up. */
   .container-site {
     width: 100%;
-    max-width: 78rem;
+    max-width: calc(var(--container-frame) + 2 * var(--spacing-gutter));
     margin-inline: auto;
-    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+    padding-inline: var(--spacing-gutter);
   }
   .section-y { padding-block: clamp(4.5rem, 3rem + 5vw, 8rem); }
   /* Cuts a 58px rounded notch, with concave fillets, out of the top-right corner so the background shows through. */

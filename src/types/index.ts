@@ -38,6 +38,8 @@ export type Condition = {
   shortName: string;
   group: "Digestive" | "Liver" | "Pancreas & bile duct" | "Swallowing & motility" | "Bowel";
   summary: string;
+  /** Page title for search results, when "<shortName> treatment in Hyderabad" would not be accurate. */
+  metaTitle?: string;
   image: ImageAsset;
   overview: string[];
   symptoms: string[];
@@ -46,6 +48,8 @@ export type Condition = {
   treatment: string[];
   whenToSeeDoctor: string;
   relatedProcedures: string[];
+  /** YouTube IDs of the doctor's own videos on this topic (from src/data/videos.ts). */
+  videos?: string[];
   faqs: Faq[];
 };
 
@@ -68,13 +72,20 @@ export type Procedure = {
   faqs: Faq[];
 };
 
+/** A YouTube channel that publishes the doctor's videos. */
+export type VideoChannel = { name: string; url: string };
+
 export type DoctorVideo = {
   youtubeId: string;
   title: string;
   summary: string;
-  takeaway: string;
+  /** Short topic label, e.g. "Fatty liver". */
+  tag: string;
+  /** The video's own YouTube thumbnail (16:9), saved in /public/images/videos. */
   thumbnail: string;
-  source: string;
+  /** YouTube Shorts are vertical: their vertical frame, shown uncropped in the 16:9 player. */
+  portraitPoster?: string;
+  channel: VideoChannel;
 };
 
 /** A video on the Media page: a YouTube video or a file served from /public. */
@@ -84,9 +95,12 @@ export type MediaVideo = {
   summary: string;
   /** Short label, e.g. "Fatty liver". */
   tag: string;
+  /** 16:9 thumbnail, used in the video list. */
   thumbnail: string;
-  /** Vertical video: shown uncropped in the 16:9 player. */
-  portrait?: boolean;
+  /** Vertical video: its vertical frame, shown uncropped in the 16:9 player. */
+  portraitPoster?: string;
+  /** Who published it, e.g. the doctor's own channel. */
+  source: string;
 } & ({ kind: "youtube"; youtubeId: string } | { kind: "file"; src: string });
 
 export type InstagramPost = {

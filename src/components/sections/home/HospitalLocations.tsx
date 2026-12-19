@@ -9,11 +9,6 @@ import { locations } from "@/data/locations";
 import { cn } from "@/lib/utils";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
-/** Photos of the hospitals themselves. Locations without a real photo get an icon tile instead. */
-const photos: Record<string, { src: string; alt: string }> = {
-  "care-hitec-city": { src: "/images/care-hitec-city.png", alt: "CARE Hospitals building, HITEC City" },
-};
-
 /** White panel: hospital cards on the left, a live map on the right, then the appointment phone strip. */
 export function HospitalLocations() {
   const [activeId, setActiveId] = useState(locations[0].id);
@@ -22,18 +17,19 @@ export function HospitalLocations() {
 
   return (
     <section aria-labelledby="locations-title" className="bg-white py-12 sm:py-14 lg:py-16">
-      <div className="mb-10 px-5 text-center">
+      <div className="container-site mb-10 text-center">
         <Eyebrow>Hospitals</Eyebrow>
         <h2 id="locations-title" className="type-h2 mt-2 text-brand">Where to consult the doctor</h2>
       </div>
 
-      <div className="mx-auto w-full max-w-[84rem] px-[clamp(1.25rem,4vw,2.5rem)]">
+      <div className="container-site">
         <div>
           <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8">
             <ul className="grid auto-rows-fr gap-4">
               {locations.map((l, i) => {
                 const on = l.id === activeId;
-                const photo = photos[l.id];
+                // Real hospital photo from src/data/locations.ts; locations without one get an icon tile.
+                const photo = l.image;
                 return (
                   <li key={l.id}>
                     <button
@@ -114,7 +110,7 @@ export function HospitalLocations() {
         </div>
       </div>
 
-      <div className="mx-auto mt-6 w-full max-w-[84rem] px-[clamp(1.25rem,4vw,2.5rem)]">
+      <div className="container-site mt-6">
         <div className="grid items-center gap-5 rounded-[2rem] border border-line bg-white p-5 shadow-lift sm:grid-cols-2 lg:grid-cols-[auto_1fr_1fr_auto] lg:gap-0 lg:px-8 lg:py-5">
           <p className="flex items-center gap-3 font-bold text-ink lg:pr-8">
             <span className="grid size-12 place-items-center rounded-full bg-brand-soft text-brand">

@@ -37,7 +37,7 @@ export default function MedicalDisclaimerPage() {
         {
           heading: "External content",
           body: [
-            "Videos published by CARE Hospitals and links to other websites are provided for convenience. Their content belongs to their owners.",
+            "Videos published by hospitals and other channels, and links to other websites, are provided for convenience. Their content belongs to their owners.",
           ],
         },
       ]}

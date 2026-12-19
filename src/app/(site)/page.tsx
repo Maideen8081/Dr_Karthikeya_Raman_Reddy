@@ -8,7 +8,7 @@ import { HospitalLocations } from "@/components/sections/home/HospitalLocations"
 import { GoogleReviews } from "@/components/sections/home/GoogleReviews";
 
 /**
- * Kept short on purpose: who the doctor is, what he treats (Specialities), how each symptom is investigated and treated (SymptomFinder),
+ * Kept short on purpose: who the doctor is (blue hero, then the About slider), what he treats (Specialities), how each symptom is investigated and treated (SymptomFinder),
  * patient guides, what patients say and where to see him. Each condition and procedure has its own page in the main menu.
  */
 export default function HomePage() {
@@ -16,8 +16,8 @@ export default function HomePage() {
     <>
       <Hero />
       <CareCards />
-      <Specialities />
       <AboutIntro />
+      <Specialities />
       <SymptomFinder />
       <GuidesPreview />
       <GoogleReviews />

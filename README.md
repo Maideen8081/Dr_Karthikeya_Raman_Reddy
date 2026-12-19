@@ -32,25 +32,29 @@ src/
 │   │   ├── about/
 │   │   ├── conditions/         index + [slug] (9 conditions)
 │   │   ├── procedures/         index + [slug] (10 procedures)
-│   │   ├── patient-education/  index + [slug] (4 guides) + videos
-│   │   ├── contact/            timings, booking form, maps
+│   │   ├── patient-education/  index + [slug] (4 guides)
+│   │   ├── media/              YouTube Shorts, videos and the intro clip
+│   │   ├── contact/            phone cards, directions, booking form, FAQs
 │   │   ├── privacy-policy/  medical-disclaimer/
 │   ├── api/appointment/        POST: validates and emails a request (Resend)
 │   ├── sitemap.ts  robots.ts  manifest.ts  icon.svg  not-found.tsx
 ├── components/
-│   ├── layout/                 TopBar, Header, Footer, MobileActionBar
+│   ├── layout/                 Header, Footer, MobileActionBar
 │   ├── sections/home/          homepage-only sections
-│   ├── sections/shared/        PageHero, DetailLayout, LocationsBooking, CtaBand, FaqSection, WarningSigns, LegalPage
+│   ├── sections/contact/       ContactIntro, Directions, BookingBand
+│   ├── sections/education/     GuideCard
+│   ├── sections/shared/        PageHero, CtaBand, FaqSection, WarningSigns, LegalPage, LocationsExplorer, article/
 │   ├── cards/                  ConditionCard
 │   ├── forms/                  AppointmentForm
-│   ├── media/                  VideoGallery, YouTubeModal
-│   └── ui/                     Button, Logo, TractLine, SectionHeading, Breadcrumbs, Accordion
+│   ├── media/                  VideoGrid
+│   └── ui/                     Button, Logo, TractLine, SectionHeading, Breadcrumbs, Accordion, ParallaxBand
 ├── config/                     site.ts (name, contacts, credentials) · navigation.ts
-├── data/                       all page copy: doctor, locations, conditions, procedures, media, faqs
+├── data/                       all page copy: doctor, home, locations, contact, conditions, procedures,
+│                               symptoms, media (guides), videos, reviews, faqs, credits
 ├── lib/                        metadata, JSON-LD schema, validation, utils
 └── types/                      shared content types
 public/
-├── images/{doctor,anatomy,procedures,guides,videos}/   WebP
+├── images/                     WebP/PNG: doctor, conditions, condition-cards, procedures, guides, videos, …
 └── videos/                     doctor introduction clip
 ```
 
@@ -59,11 +63,12 @@ Adding a condition or procedure to its data file creates the page, menu item, si
 
 ## Design
 
-- Palette from the existing site: pure white backgrounds, navy `#192273` (brand), teal `#1ACCBF` (accent),
-  slate ink `#0F172A`. Navy fills take white text; teal fills take ink text; small teal text uses `#0B7E76`.
+- Palette: blue and white. Royal blue `#152785` (brand), dark navy `#080f40`, light-blue accent `#869bff`,
+  accent-deep `#2b45c4`. Red is kept only for urgent-care warnings. The home symptom guide and patient-guides
+  band keep the earlier navy/teal accents (scoped variables).
 - Type: Playfair Display (headings) + Plus Jakarta Sans (body), as on the Surya Teja site. Scale classes: `type-display`, `type-h2`, `type-h3`, `type-lead`.
-- Signature: `TractLine`, the digestive tract drawn as one teal line, which draws once in the hero.
-- Layout patterns follow manikneuroclinic.com: contact top bar, sticky header with appointment button, split
+- Signature: `TractLine`, the digestive tract drawn as one line, used as a decorative accent.
+- Layout patterns follow manikneuroclinic.com: sticky header with appointment button, split
   hero with credentials, intro with feature tiles, conditions grid, videos, timings table beside the form, dark footer.
 
 ## Sources

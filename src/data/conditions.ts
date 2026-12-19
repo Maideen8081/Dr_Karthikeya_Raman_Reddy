@@ -9,7 +9,7 @@ export const conditions: Condition[] = [
     group: "Digestive",
     summary:
       "Heartburn, acidity, upper-abdominal pain and bloating that keep coming back, including GERD, gastritis, H. pylori infection and peptic ulcers.",
-    image: { src: "/images/conditions/gastritis-endoscopy.webp", alt: "Endoscopy view of the inside of the stomach" },
+    image: { src: "/images/conditions/ulcer.webp", alt: "Endoscopy view of a peptic ulcer in the stomach antrum" },
     overview: [
       "Acid reflux happens when stomach contents flow back into the food pipe (oesophagus). When it is frequent, it is called gastro-oesophageal reflux disease, or GERD. Gastritis is inflammation of the stomach lining, and a peptic ulcer is a sore in the stomach or the first part of the small intestine.",
       "These problems are common and usually treatable. Long-lasting or severe symptoms deserve a proper assessment, because the same discomfort can come from ulcers, infection with H. pylori, medicines such as painkillers, or less often a more serious condition.",
@@ -44,6 +44,7 @@ export const conditions: Condition[] = [
     whenToSeeDoctor:
       "See a gastroenterologist if acidity lasts more than a few weeks despite medicines, or straight away if you have trouble swallowing, weight loss, vomiting, black stools or vomiting blood.",
     relatedProcedures: ["upper-gi-endoscopy"],
+    videos: ["a2p6133EBWQ", "y9iW4Tp5P44"],
     faqs: [
       {
         q: "Can I keep taking antacid tablets every day?",
@@ -97,6 +98,7 @@ export const conditions: Condition[] = [
     whenToSeeDoctor:
       "Book a consultation if an ultrasound shows fatty liver, your liver enzymes are raised, or you have diabetes or obesity with any liver finding.",
     relatedProcedures: [],
+    videos: ["uTWES2pnSso", "Qxhk851QKgo", "GAvNw0T6sfs", "hD9l8YC-pE0"],
     faqs: [
       {
         q: "Is fatty liver serious?",
@@ -115,7 +117,7 @@ export const conditions: Condition[] = [
     group: "Liver",
     summary:
       "Long-term care for chronic hepatitis B and C, cirrhosis and portal hypertension, including surveillance and variceal band ligation.",
-    image: { src: "/images/conditions/fibroscan.webp", alt: "Patient having a FibroScan of the liver to measure stiffness" },
+    image: { src: "/images/conditions/cirrhosis.webp", alt: "Illustration of a normal liver beside a scarred, nodular liver with cirrhosis" },
     overview: [
       "Chronic hepatitis B and C are viral infections that can quietly inflame the liver for years. Cirrhosis is advanced scarring of the liver from any long-term cause, including viral hepatitis, alcohol and fatty liver.",
       "Modern medicines control hepatitis B very well and cure most hepatitis C. In cirrhosis, regular follow-up helps prevent complications such as bleeding from enlarged veins (varices), fluid build-up and liver cancer, or catch them early.",
@@ -218,7 +220,7 @@ export const conditions: Condition[] = [
     group: "Pancreas & bile duct",
     summary:
       "Acute and chronic pancreatitis, pancreatic fluid collections and cysts, assessed with EUS and treated with minimally invasive techniques.",
-    image: { src: "/images/pancreas-ultrasound.webp", alt: "Ultrasound scan of the pancreas, with labels" },
+    image: { src: "/images/conditions/pancreatitis.webp", alt: "3D illustration of an inflamed pancreas, with a gallstone blocking the duct" },
     overview: [
       "The pancreas makes digestive enzymes and insulin. Pancreatitis is inflammation of the pancreas. Acute pancreatitis comes on suddenly and can be severe; chronic pancreatitis causes repeated pain, poor digestion and sometimes diabetes.",
       "Pancreatic cysts are often found by chance on scans. Most are harmless, but some need monitoring or treatment. Endoscopic ultrasound gives a close view of the pancreas and can sample fluid or tissue when needed.",
@@ -266,10 +268,12 @@ export const conditions: Condition[] = [
     slug: "pancreatic-biliary-tumours",
     name: "Pancreatic & bile duct tumours: evaluation",
     shortName: "Pancreatic & bile duct tumours",
+    // The page covers evaluation; surgery and cancer treatment are planned with other teams.
+    metaTitle: "Pancreatic & bile duct tumour evaluation in Hyderabad",
     group: "Pancreas & bile duct",
     summary:
       "A mass, narrowing or painless jaundice found on a scan, evaluated with EUS-guided sampling and ERCP, with stenting to relieve blockage and referral for surgery or oncology.",
-    image: { src: "/images/conditions/pancreatic-tumour-us.webp", alt: "Ultrasound scan showing a dark mass in the pancreas" },
+    image: { src: "/images/conditions/klatskin.webp", alt: "X-ray during ERCP showing a tumour narrowing the bile ducts where they join (Klatskin tumour)" },
     overview: [
       "Tumours of the pancreas, bile duct (cholangiocarcinoma), gallbladder or ampulla are often found because of jaundice, weight loss or an unexpected finding on a scan. Not every lump or narrowing is cancer, and an accurate diagnosis decides the right next step.",
       "The gastroenterologist's role is evaluation: a close look with endoscopic ultrasound (EUS), a tissue sample for diagnosis, and staging. When a tumour blocks the bile duct or the outlet of the stomach, a stent placed endoscopically can relieve jaundice and help you eat again. Surgery, chemotherapy and radiotherapy are planned together with the surgical and oncology teams.",
@@ -323,7 +327,7 @@ export const conditions: Condition[] = [
     group: "Swallowing & motility",
     summary:
       "Food sticking, regurgitation or chest discomfort when swallowing. Assessed with endoscopy and manometry; POEM for suitable patients with achalasia.",
-    image: { src: "/images/stomach-xray.webp", alt: "Barium X-ray of the food pipe and stomach" },
+    image: { src: "/images/conditions/achalasia.webp", alt: "Achalasia: endoscopy view of the oesophagus and a barium swallow X-ray with a narrowed lower end" },
     overview: [
       "Difficulty swallowing (dysphagia) always deserves investigation. It may be caused by a narrowing, inflammation, or a problem with how the muscles of the food pipe squeeze and relax.",
       "Achalasia is a condition where the muscle at the lower end of the oesophagus does not relax, so food and liquid struggle to pass into the stomach. Oesophageal manometry confirms the diagnosis, and POEM is an incision-free endoscopic treatment.",

@@ -10,8 +10,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 
 export const metadata = pageMetadata({
   title: "About Dr B Karthikeya Raman Reddy",
-  description:
-    "MBBS, MD (General Medicine), DrNB (Gastroenterology). Consultant gastroenterologist, hepatologist and advanced therapeutic endoscopist at CARE Hospitals, HITEC City and Shreshta Sunrise Hospital, Shamshabad.",
+  description: `${siteConfig.doctor.designation} and ${siteConfig.doctor.subDesignation.toLowerCase()} in ${siteConfig.address.locality}. ${siteConfig.doctor.qualifications}.`,
   path: "/about",
   image: "/images/doctor/about-portrait.webp",
 });
@@ -43,7 +42,7 @@ export default function AboutPage() {
 
       {/* 1. Professional overview: portrait and text centred against each other, key facts below (as in the reference) */}
       <section id="overview" className="scroll-mt-32 pt-10 pb-16 lg:pt-14 lg:pb-24">
-        <div className="container-site" style={{ maxWidth: "88rem" }}>
+        <div className="container-site">
           <div className="grid items-center gap-14 lg:grid-cols-[0.85fr_1fr] lg:gap-20">
             <div className="relative pt-4 pr-4 sm:pt-5 sm:pr-5 lg:ml-14">
               <span

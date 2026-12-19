@@ -20,7 +20,7 @@ export function Specialities() {
   return (
     // Less top padding than other sections: it follows the About slider directly.
     <section className="bg-white pb-10 pt-[clamp(4.5rem,3rem+5vw,8rem)] lg:pb-12" aria-labelledby="specialities-title">
-      <div className="mx-auto w-full max-w-[95rem] px-[clamp(1.25rem,4vw,2.5rem)]">
+      <div className="container-site">
         <div className="text-center">
           <Eyebrow className="mb-3">Our specialities</Eyebrow>
           <h2 id="specialities-title" className="type-h2 text-balance text-brand">

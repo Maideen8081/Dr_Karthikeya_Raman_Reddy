@@ -1,16 +1,16 @@
 import type { ComponentType, SVGProps } from "react";
-import { ArrowDown, Building2, CalendarCheck, Check, ChevronRight, Clapperboard, Stethoscope, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, CalendarCheck, Check, ChevronRight, Smartphone, Users } from "lucide-react";
 import Link from "next/link";
-import { instagramPosts, instagramProfile, mediaVideos, youtubeChannel } from "@/data/videos";
+import { channels, instagramPosts, instagramProfile, mediaVideos, youtubeChannel } from "@/data/videos";
+import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd, breadcrumbSchema } from "@/lib/jsonld";
-import { MediaShowcase } from "@/components/media/MediaShowcase";
+import { VideoGrid } from "@/components/media/VideoGrid";
 import { InstagramIcon, YouTubeIcon } from "@/components/ui/BrandIcons";
 
 export const metadata = pageMetadata({
   title: "Media and talks",
-  description:
-    "Videos of Dr B Karthikeya Raman Reddy: his introduction and his CARE Hospitals YouTube talks on fatty liver.",
+  description: `Videos of ${siteConfig.shortName} on acidity, fatty liver, bowel bleeding and advanced endoscopy, from his own YouTube channel and hospital channels, in English and Telugu.`,
   path: "/media",
 });
 
@@ -22,15 +22,16 @@ const breadcrumbs = [
 /** Embed URL for an Instagram post or reel, e.g. /reel/ABC/ -> /reel/ABC/embed. */
 const instagramEmbed = (url: string) => `${url.split("?")[0].replace(/\/?$/, "/")}embed`;
 
-const facts: { icon: LucideIcon; value: string; label: string }[] = [
-  { icon: Clapperboard, value: String(mediaVideos.length), label: "Health videos" },
-  { icon: Building2, value: "CARE Hospitals", label: "HITEC City" },
-  { icon: Stethoscope, value: "Gastroenterology", label: "& Hepatology" },
-];
+/** Hospital and other channels that also publish his videos, linked under the follow cards. */
+const otherChannels = [channels.sunrise, channels.care, channels.volga];
+
+/** YouTube Shorts and the vertical intro video, then the regular (16:9) YouTube videos. */
+const shortVideos = mediaVideos.filter((v) => v.portraitPoster);
+const wideVideos = mediaVideos.filter((v) => !v.portraitPoster);
 
 type FollowCard = { icon: ComponentType<SVGProps<SVGSVGElement> & { strokeWidth?: number }>; title: string; body: string; cta: string; href: string; external: boolean; className: string; ctaClass: string };
 
-// Layout follows the reference media page: centred title and jump links, featured player with a list beside it, then follow cards.
+// Layout follows the reference media pages: centred title, sticky tabs with counts, a grid of vertical Short cards, then the other videos and follow cards.
 export default function MediaPage() {
   const followCards: FollowCard[] = [
     ...(instagramProfile
@@ -48,7 +49,7 @@ export default function MediaPage() {
     {
       icon: YouTubeIcon,
       title: "YouTube",
-      body: `His talks on the ${youtubeChannel.name} channel`,
+      body: "Short health videos on his own channel",
       cta: "Subscribe",
       href: youtubeChannel.url,
       external: true,
@@ -67,15 +68,16 @@ export default function MediaPage() {
     },
   ];
 
-  const jumpLinks = [
-    { href: "#featured", label: "Featured video" },
-    ...(instagramPosts.length > 0 ? [{ href: "#instagram", label: "Instagram" }] : []),
-    { href: "#connect", label: "Stay connected" },
+  const tabs: { href: string; label: string; count?: number; icon: FollowCard["icon"] }[] = [
+    { href: "#shorts", label: "YouTube Shorts", count: shortVideos.length, icon: Smartphone },
+    ...(wideVideos.length > 0 ? [{ href: "#videos", label: "YouTube Videos", count: wideVideos.length, icon: YouTubeIcon }] : []),
+    ...(instagramPosts.length > 0 ? [{ href: "#instagram", label: "Instagram Reels", count: instagramPosts.length, icon: InstagramIcon }] : []),
+    { href: "#connect", label: "Stay connected", icon: Users },
   ];
 
   return (
     <>
-      <section className="bg-white pb-4 pt-14 text-center lg:pt-20" aria-labelledby="media-title">
+      <section className="bg-white pb-10 pt-14 text-center lg:pb-12 lg:pt-20" aria-labelledby="media-title">
         <div className="container-site">
           <h1
             id="media-title"
@@ -83,55 +85,70 @@ export default function MediaPage() {
           >
             Media and talks
           </h1>
-          <nav aria-label="On this page" className="mt-9">
-            <ul className="flex flex-wrap justify-center gap-3">
-              {jumpLinks.map((l) => (
-                <li key={l.href}>
-                  <a
-                    href={l.href}
-                    className="inline-flex items-center gap-2.5 rounded-full bg-brand py-2 pl-5 pr-2 text-[0.95rem] font-semibold text-white transition-colors hover:bg-brand-hover"
-                  >
-                    {l.label}
-                    <span className="grid size-6 place-items-center rounded-full bg-accent text-ink">
-                      <ArrowDown className="size-3.5" aria-hidden="true" />
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <p className="mx-auto mt-5 max-w-2xl text-[1.05rem] text-muted">
+            Short health videos from Dr Karthikeya on acidity, fatty liver, bowel health and advanced endoscopy.
+          </p>
         </div>
         <JsonLd data={breadcrumbSchema(breadcrumbs)} />
       </section>
 
-      <section id="featured" className="scroll-mt-28 pb-16 pt-12 lg:pb-24 lg:pt-14" aria-label="Featured video">
+      <nav aria-label="Video categories" className="sticky top-20 z-30 border-b border-line bg-white/95 backdrop-blur">
         <div className="container-site">
-          <MediaShowcase
-            videos={mediaVideos}
-            channel={youtubeChannel}
-            facts={
-              <ul className="mt-5 grid grid-cols-1 divide-y divide-line rounded-[var(--radius-card)] border border-line bg-white px-5 shadow-lift sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-0 sm:py-4">
-                {facts.map(({ icon: Icon, value, label }) => (
-                  <li key={value} className="flex items-center gap-3 py-3 sm:justify-center sm:px-4 sm:py-0">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-soft text-brand">
-                      <Icon className="size-4.5" aria-hidden="true" />
-                    </span>
-                    <span className="leading-tight">
-                      <span className="block font-bold text-ink">{value}</span>
-                      <span className="block text-[0.88rem] text-muted">{label}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            }
-          />
-          <p className="mt-8 text-[0.9rem] text-muted">Videos give general health information and do not replace a consultation.</p>
+          <ul className="-mb-px flex gap-7 overflow-x-auto">
+            {tabs.map(({ href, label, count, icon: Icon }) => (
+              <li key={href} className="shrink-0">
+                <a
+                  href={href}
+                  className="inline-flex items-center gap-2 border-b-2 border-transparent py-4 font-display text-[1.1rem] font-semibold text-ink-soft transition-colors hover:border-brand hover:text-brand"
+                >
+                  <Icon className="size-4.5" aria-hidden="true" />
+                  {label}
+                  {count !== undefined && <span className="font-sans text-[0.8rem] font-medium text-muted">({count})</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+
+      <section id="shorts" className="scroll-mt-40 pb-14 pt-12 lg:pb-20 lg:pt-14" aria-labelledby="shorts-title">
+        <div className="container-site">
+          <h2 id="shorts-title" className="type-h2 text-brand">
+            YouTube Shorts
+          </h2>
+          <div className="mt-8">
+            <VideoGrid videos={shortVideos} variant="short" />
+          </div>
+          <div className="mt-10 text-center">
+            <a
+              href={`${youtubeChannel.url}/shorts`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-6 py-3 font-semibold text-ink shadow-lift transition-colors hover:border-brand hover:text-brand"
+            >
+              View all Shorts <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </section>
 
+      {wideVideos.length > 0 && (
+        <section id="videos" className="scroll-mt-40 border-t border-line py-14 lg:py-20" aria-labelledby="videos-title">
+          <div className="container-site">
+            <h2 id="videos-title" className="type-h2 text-brand">
+              YouTube Videos
+            </h2>
+            <div className="mt-8">
+              <VideoGrid videos={wideVideos} variant="wide" />
+            </div>
+            <p className="mt-8 text-[0.9rem] text-muted">Videos give general health information and do not replace a consultation.</p>
+          </div>
+        </section>
+      )}
+
       {/* Instagram posts: hidden until confirmed posts are added in src/data/videos.ts */}
       {instagramPosts.length > 0 && (
-        <section id="instagram" className="scroll-mt-28 border-t border-line py-16 lg:py-24" aria-labelledby="instagram-title">
+        <section id="instagram" className="scroll-mt-40 border-t border-line py-16 lg:py-24" aria-labelledby="instagram-title">
           <div className="container-site">
             <h2 id="instagram-title" className="type-h2">
               From Instagram
@@ -147,14 +164,14 @@ export default function MediaPage() {
         </section>
       )}
 
-      <section id="connect" className="scroll-mt-28 border-t border-line py-16 lg:py-24" aria-labelledby="connect-title">
+      <section id="connect" className="scroll-mt-40 border-t border-line py-16 lg:py-24" aria-labelledby="connect-title">
         <div className="container-site">
           <p className="font-display text-[1.25rem] font-semibold italic text-accent-deep">Stay connected</p>
           <h2 id="connect-title" className="type-h2 mt-2 max-w-2xl">
             Keep learning about <em className="text-accent-deep">your gut and liver</em>
           </h2>
           <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-2 font-semibold text-ink-soft">
-            {["Fatty liver explained in short videos", `New talks on the ${youtubeChannel.name} channel`, "Plain-language guides on this site"].map((t) => (
+            {["Acidity, fatty liver and bowel health in short videos", "New videos on his YouTube channel", "Plain-language guides on this site"].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <Check className="size-4 text-accent-deep" aria-hidden="true" /> {t}
               </li>
@@ -193,6 +210,17 @@ export default function MediaPage() {
               );
             })}
           </ul>
+          <p className="mt-6 text-[0.95rem] text-muted">
+            His talks also appear on{" "}
+            {otherChannels.map((c, i) => (
+              <span key={c.url}>
+                <a href={c.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent-deep hover:underline">
+                  {c.name}
+                </a>
+                {i < otherChannels.length - 2 ? ", " : i === otherChannels.length - 2 ? " and " : "."}
+              </span>
+            ))}
+          </p>
         </div>
       </section>
     </>
