@@ -27,7 +27,6 @@ const WPM = 200;
  */
 export function ArticleDetail({
   category,
-  categoryHref,
   title,
   lead,
   image,
@@ -40,12 +39,9 @@ export function ArticleDetail({
   relatedTitle,
   bookingTitle,
   keepReading,
-  keepReadingHref,
-  keepReadingLabel,
   breadcrumbs,
 }: {
   category: string;
-  categoryHref: string;
   title: string;
   lead: string;
   image: ImageAsset;
@@ -58,8 +54,6 @@ export function ArticleDetail({
   relatedTitle: string;
   bookingTitle: string;
   keepReading: ArticleLink[];
-  keepReadingHref: string;
-  keepReadingLabel: string;
   breadcrumbs: { name: string; path: string }[];
 }) {
   const blocks = sections.map((s) => ({ ...s, id: slugify(s.title) }));
@@ -79,13 +73,10 @@ export function ArticleDetail({
     <>
       {/* Header */}
       <header className="container-site pt-14 text-center lg:pt-20">
-        <Link
-          href={categoryHref}
-          className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3.5 py-1.5 text-[0.78rem] font-bold uppercase tracking-[0.12em] text-brand transition-colors hover:bg-brand-soft-strong"
-        >
+        <p className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3.5 py-1.5 text-[0.78rem] font-bold uppercase tracking-[0.12em] text-brand">
           <span className="size-1.5 rounded-full bg-accent-deep" aria-hidden="true" />
           {category}
-        </Link>
+        </p>
         <h1 className="mx-auto mt-6 max-w-4xl font-display text-[clamp(2.2rem,1.4rem+3vw,3.9rem)] font-bold leading-[1.06] tracking-[-0.03em]">
           {title}
         </h1>
@@ -259,14 +250,9 @@ export function ArticleDetail({
       {keepReading.length > 0 && (
         <section className="border-t border-line bg-white py-16 lg:py-20" aria-labelledby="keep-reading">
           <div className="container-site">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 id="keep-reading" className="type-h3 !text-[clamp(1.6rem,1.2rem+1.2vw,2.2rem)]">
-                Keep <Accent>reading</Accent>
-              </h2>
-              <Link href={keepReadingHref} className="inline-flex items-center gap-1.5 font-semibold text-brand hover:text-accent-deep">
-                {keepReadingLabel} <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-            </div>
+            <h2 id="keep-reading" className="type-h3 !text-[clamp(1.6rem,1.2rem+1.2vw,2.2rem)]">
+              Keep <Accent>reading</Accent>
+            </h2>
             <ul className="mt-8 grid gap-4 md:grid-cols-2">
               {keepReading.map((k) => (
                 <li key={k.href} className="min-w-0">

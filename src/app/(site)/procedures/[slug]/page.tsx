@@ -51,7 +51,6 @@ export default async function ProcedurePage({ params }: PageProps<"/procedures/[
     <>
       <ArticleDetail
         category="Advanced Endoscopy"
-        categoryHref="/procedures"
         title={p.name}
         lead={p.summary}
         image={p.image}
@@ -79,11 +78,8 @@ export default async function ProcedurePage({ params }: PageProps<"/procedures/[
           category: "Advanced Endoscopy",
           detail: o.usedFor,
         }))}
-        keepReadingHref="/procedures"
-        keepReadingLabel="All procedures"
         breadcrumbs={[
           { name: "Home", path: "/" },
-          { name: "Advanced Endoscopy", path: "/procedures" },
           { name: p.shortName, path },
         ]}
       />

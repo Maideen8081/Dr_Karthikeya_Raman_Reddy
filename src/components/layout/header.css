@@ -92,3 +92,6 @@
   .practice-header nav > ul { gap: .85rem; }
   .practice-header > div:first-child > div:last-child > a { width: 172px; font-size: .85rem; }
 }
+
+/* Dropdown panel: starts just right of the hanging logo (172px) and stays inside the page frame. */
+.nav-menu { left: 200px; width: min(62rem, calc(100% - 200px)); }

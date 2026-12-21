@@ -5,6 +5,7 @@ import { channels, instagramPosts, instagramProfile, mediaVideos, youtubeChannel
 import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
 import { JsonLd, breadcrumbSchema } from "@/lib/jsonld";
+import { MediaTabs, type MediaTab } from "@/components/media/MediaTabs";
 import { VideoGrid } from "@/components/media/VideoGrid";
 import { InstagramIcon, YouTubeIcon } from "@/components/ui/BrandIcons";
 
@@ -68,16 +69,16 @@ export default function MediaPage() {
     },
   ];
 
-  const tabs: { href: string; label: string; count?: number; icon: FollowCard["icon"] }[] = [
-    { href: "#shorts", label: "YouTube Shorts", count: shortVideos.length, icon: Smartphone },
-    ...(wideVideos.length > 0 ? [{ href: "#videos", label: "YouTube Videos", count: wideVideos.length, icon: YouTubeIcon }] : []),
-    ...(instagramPosts.length > 0 ? [{ href: "#instagram", label: "Instagram Reels", count: instagramPosts.length, icon: InstagramIcon }] : []),
-    { href: "#connect", label: "Stay connected", icon: Users },
+  const tabs: MediaTab[] = [
+    { id: "shorts", prefix: "YouTube", label: "Shorts", count: shortVideos.length, icon: <Smartphone className="size-4.5" /> },
+    ...(wideVideos.length > 0 ? [{ id: "videos", prefix: "YouTube", label: "Videos", count: wideVideos.length, icon: <YouTubeIcon className="size-4.5" /> }] : []),
+    ...(instagramPosts.length > 0 ? [{ id: "instagram", prefix: "Instagram", label: "Reels", count: instagramPosts.length, icon: <InstagramIcon className="size-4.5" /> }] : []),
+    { id: "connect", label: "Stay connected", icon: <Users className="size-4.5" /> },
   ];
 
   return (
     <>
-      <section className="bg-white pb-10 pt-14 text-center lg:pb-12 lg:pt-20" aria-labelledby="media-title">
+      <section className="bg-white pb-6 pt-14 text-center lg:pb-8 lg:pt-20" aria-labelledby="media-title">
         <div className="container-site">
           <h1
             id="media-title"
@@ -92,26 +93,9 @@ export default function MediaPage() {
         <JsonLd data={breadcrumbSchema(breadcrumbs)} />
       </section>
 
-      <nav aria-label="Video categories" className="sticky top-20 z-30 border-b border-line bg-white/95 backdrop-blur">
-        <div className="container-site">
-          <ul className="-mb-px flex gap-7 overflow-x-auto">
-            {tabs.map(({ href, label, count, icon: Icon }) => (
-              <li key={href} className="shrink-0">
-                <a
-                  href={href}
-                  className="inline-flex items-center gap-2 border-b-2 border-transparent py-4 font-display text-[1.1rem] font-semibold text-ink-soft transition-colors hover:border-brand hover:text-brand"
-                >
-                  <Icon className="size-4.5" aria-hidden="true" />
-                  {label}
-                  {count !== undefined && <span className="font-sans text-[0.8rem] font-medium text-muted">({count})</span>}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </nav>
+      <MediaTabs tabs={tabs} />
 
-      <section id="shorts" className="scroll-mt-40 pb-14 pt-12 lg:pb-20 lg:pt-14" aria-labelledby="shorts-title">
+      <section id="shorts" className="scroll-mt-12 pb-14 pt-8 lg:pb-20 lg:pt-10" aria-labelledby="shorts-title">
         <div className="container-site">
           <h2 id="shorts-title" className="type-h2 text-brand">
             YouTube Shorts
@@ -133,7 +117,7 @@ export default function MediaPage() {
       </section>
 
       {wideVideos.length > 0 && (
-        <section id="videos" className="scroll-mt-40 border-t border-line py-14 lg:py-20" aria-labelledby="videos-title">
+        <section id="videos" className="scroll-mt-12 border-t border-line py-14 lg:py-20" aria-labelledby="videos-title">
           <div className="container-site">
             <h2 id="videos-title" className="type-h2 text-brand">
               YouTube Videos
@@ -148,7 +132,7 @@ export default function MediaPage() {
 
       {/* Instagram posts: hidden until confirmed posts are added in src/data/videos.ts */}
       {instagramPosts.length > 0 && (
-        <section id="instagram" className="scroll-mt-40 border-t border-line py-16 lg:py-24" aria-labelledby="instagram-title">
+        <section id="instagram" className="scroll-mt-12 border-t border-line py-16 lg:py-24" aria-labelledby="instagram-title">
           <div className="container-site">
             <h2 id="instagram-title" className="type-h2">
               From Instagram
@@ -164,7 +148,7 @@ export default function MediaPage() {
         </section>
       )}
 
-      <section id="connect" className="scroll-mt-40 border-t border-line py-16 lg:py-24" aria-labelledby="connect-title">
+      <section id="connect" className="scroll-mt-12 border-t border-line py-16 lg:py-24" aria-labelledby="connect-title">
         <div className="container-site">
           <p className="font-display text-[1.25rem] font-semibold italic text-accent-deep">Stay connected</p>
           <h2 id="connect-title" className="type-h2 mt-2 max-w-2xl">

@@ -13,7 +13,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     // URLs of the previous website, kept so shared links and search results still land correctly.
     return [
-      { source: "/advanced-endoscopy", destination: "/procedures", permanent: true },
+      // The two listing pages were removed (their items are in the header menus), so their URLs go to the home page.
+      { source: "/advanced-endoscopy", destination: "/", permanent: false },
+      { source: "/conditions", destination: "/", permanent: false },
+      { source: "/procedures", destination: "/", permanent: false },
       { source: "/appointment", destination: "/contact#appointment", permanent: true },
       { source: "/locations", destination: "/contact#locations", permanent: false },
       // EMR page slug, renamed so it no longer duplicates colonoscopy & polypectomy.

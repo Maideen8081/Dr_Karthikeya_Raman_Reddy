@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { TractLine } from "@/components/ui/TractLine";
 
@@ -14,9 +13,6 @@ export default function NotFound() {
           <ButtonLink href="/">Go to home page</ButtonLink>
           <ButtonLink href="/contact#appointment" variant="outline">Book appointment</ButtonLink>
         </div>
-        <p className="mt-8 text-sm text-muted">
-          Looking for a condition? <Link href="/conditions" className="font-semibold text-accent-deep">See all conditions</Link>
-        </p>
       </div>
     </main>
   );

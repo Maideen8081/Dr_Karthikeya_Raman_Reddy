@@ -9,6 +9,7 @@ import { mainNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { Logo } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/Button";
+import { NavMenuLink, NavMenuPanel } from "./NavMenu";
 import { cn } from "@/lib/utils";
 
 export function Header() {
@@ -57,7 +58,10 @@ export function Header() {
   }, [mobileOpen]);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
-
+  const closeMenus = () => {
+    setOpenMenu(null);
+    setMobileOpen(false);
+  };
 
   return (
     <header className="practice-header sticky top-0 z-50 bg-white shadow-[0_2px_6px_rgb(25_34_115/0.12)]">
@@ -70,50 +74,24 @@ export function Header() {
           <ul className="flex items-center gap-5 text-ink">
             {mainNav.map((item) =>
               item.children ? (
-                <li key={item.href} className="relative">
+                <li key={item.label}>
                   <button
                     type="button"
-                    aria-expanded={openMenu === item.href}
-                    aria-controls={`menu-${item.label}`}
-                    onClick={() => setOpenMenu(openMenu === item.href ? null : item.href)}
-                    className="flex items-center gap-1 whitespace-nowrap type-nav py-2 transition-colors hover:text-brand"
+                    aria-expanded={openMenu === item.label}
+                    aria-controls={`menu-${item.id}`}
+                    aria-current={pathname.startsWith(item.basePath) ? "true" : undefined}
+                    onClick={() => setOpenMenu(openMenu === item.label ? null : item.label)}
+                    className="flex items-center gap-1 whitespace-nowrap type-nav py-2 transition-colors hover:text-brand aria-expanded:text-brand aria-[current=true]:text-brand"
                   >
                     {item.label}
                     <ChevronDown
-                      className={cn("size-4 transition-transform", openMenu === item.href && "rotate-180")}
+                      className={cn("size-4 transition-transform", openMenu === item.label && "rotate-180")}
                       aria-hidden="true"
                     />
                   </button>
-                  <div
-                    id={`menu-${item.label}`}
-                    hidden={openMenu !== item.href}
-                    className="absolute left-1/2 top-full w-[34rem] -translate-x-1/2 pt-3"
-                  >
-                    <div className="rounded-[var(--radius-card)] border border-line bg-white p-3 shadow-lift">
-                      <ul className="grid grid-cols-2 gap-1">
-                        {item.children.map((child) => (
-                          <li key={child.href}>
-                            <Link
-                              href={child.href}
-                              className="block rounded-xl px-3.5 py-3 transition-colors hover:bg-brand-soft"
-                            >
-                              <span className="block font-semibold leading-snug">{child.label}</span>
-                              {child.description && (
-                                <span className="mt-0.5 block text-[0.82rem] leading-snug text-muted">
-                                  {child.description}
-                                </span>
-                              )}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                      <Link
-                        href={item.href}
-                        className="mt-2 block rounded-xl border border-line bg-white px-3.5 py-3 text-[0.9rem] font-semibold text-accent-deep hover:bg-brand-soft"
-                      >
-                        See all {item.label.toLowerCase()}
-                      </Link>
-                    </div>
+                  {/* Placed against the header frame, clear of the hanging logo on the left. */}
+                  <div id={`menu-${item.id}`} hidden={openMenu !== item.label} className="nav-menu absolute top-full pt-3">
+                    <NavMenuPanel item={item} pathname={pathname} onSelect={closeMenus} />
                   </div>
                 </li>
               ) : (
@@ -160,26 +138,19 @@ export function Header() {
         <nav aria-label="Mobile" className="container-site py-6">
           <ul className="divide-y divide-line">
             {mainNav.map((item) => (
-              <li key={item.href} className="py-1">
+              <li key={item.label} className="py-1">
                 {item.children ? (
                   <details className="group">
                     <summary className="flex cursor-pointer list-none items-center justify-between py-3 font-display text-xl font-semibold [&::-webkit-details-marker]:hidden">
                       {item.label}
                       <ChevronDown className="size-5 transition-transform group-open:rotate-180" aria-hidden="true" />
                     </summary>
-                    <ul className="pb-3">
+                    <ul className="grid gap-1 pb-4 sm:grid-cols-2">
                       {item.children.map((child) => (
                         <li key={child.href}>
-                          <Link href={child.href} className="block py-2 pl-1 text-ink-soft">
-                            {child.label}
-                          </Link>
+                          <NavMenuLink link={child} current={pathname === child.href} onSelect={closeMenus} />
                         </li>
                       ))}
-                      <li>
-                        <Link href={item.href} className="block py-2 pl-1 font-semibold text-accent-deep">
-                          See all {item.label.toLowerCase()}
-                        </Link>
-                      </li>
                     </ul>
                   </details>
                 ) : (

@@ -124,8 +124,18 @@ export type Guide = {
   sources: { label: string; url: string }[];
 };
 
-export type NavItem = {
+/** A plain link, or a dropdown of links (a dropdown has no page of its own). */
+export type NavItem = { label: string; href: string; children?: undefined } | NavDropdown;
+
+export type NavLink = { label: string; href: string; description: string; image: string };
+
+/** id: used for the panel's element id. basePath: marks the menu as current on its pages. */
+export type NavDropdown = {
+  id: string;
   label: string;
-  href: string;
-  children?: { label: string; href: string; description?: string }[];
+  href?: undefined;
+  basePath: string;
+  intro: string;
+  prompt: string;
+  children: NavLink[];
 };

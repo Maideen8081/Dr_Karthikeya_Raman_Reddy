@@ -54,7 +54,6 @@ export default async function ConditionPage({ params }: PageProps<"/conditions/[
     <>
       <ArticleDetail
         category={c.group}
-        categoryHref="/conditions"
         title={c.name}
         lead={c.summary}
         image={c.image}
@@ -79,11 +78,8 @@ export default async function ConditionPage({ params }: PageProps<"/conditions/[
           category: o.group,
           detail: o.summary,
         }))}
-        keepReadingHref="/conditions"
-        keepReadingLabel="All conditions"
         breadcrumbs={[
           { name: "Home", path: "/" },
-          { name: "Conditions", path: "/conditions" },
           { name: c.shortName, path },
         ]}
       />
