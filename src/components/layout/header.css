@@ -61,7 +61,8 @@
   }
   .header-logo > span:last-child > span:first-child { font-size: 1.14rem; }
   .header-logo-expanded > span:first-child { display: grid; width: 47px; height: 47px; }
-  .header-logo-expanded svg { width: 30px; height: 30px; }
+  /* The mark fills 80% of its tile at every tile size. */
+  .header-logo > span:first-child svg { width: 80%; height: 80%; }
 }
 
 /* Compact (scrolled) logo: the name and the specialty each sit on one line beside the icon, inside the
