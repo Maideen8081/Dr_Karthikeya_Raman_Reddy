@@ -110,16 +110,40 @@ export type InstagramPost = {
   title: string;
 };
 
+/** A bullet in a guide. `lead` is shown in bold before the text, e.g. "Blood thinners". */
+export type GuidePoint = { lead?: string; text: string };
+
+/** Highlighted box in a guide: a practical tip, or signs that need urgent care. */
+export type GuideCallout = { tone: "tip" | "warning"; title: string; body: string; link?: { label: string; href: string } };
+
+/** One section of a guide. Any mix of paragraphs, bullets, numbered steps, a comparison table and callouts. */
+export type GuideSection = {
+  heading: string;
+  paragraphs?: string[];
+  points?: GuidePoint[];
+  steps?: { title: string; text: string }[];
+  table?: { columns: string[]; rows: { label: string; cells: string[] }[] };
+  callouts?: GuideCallout[];
+};
+
 export type Guide = {
   slug: string;
   /** Short subject label shown on the guide card, e.g. "Endoscopy". */
   category: string;
   title: string;
+  /** One-line summary under the title and on guide cards. */
   excerpt: string;
-  readMinutes: number;
   image: ImageAsset;
-  sections: { heading: string; body: string[] }[];
+  /** Three short points shown in the "Key takeaways" box. */
+  takeaways: string[];
+  /** Opening paragraph, shown before the first section. */
+  intro: string;
+  sections: GuideSection[];
+  faqs: Faq[];
+  /** YouTube ids from src/data/videos.ts. */
+  videos: string[];
   relatedConditions: string[];
+  relatedProcedures: string[];
   /** Official patient information the guide was checked against. */
   sources: { label: string; url: string }[];
 };

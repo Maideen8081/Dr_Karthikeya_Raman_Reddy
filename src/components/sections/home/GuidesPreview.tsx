@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Clock } from "lucide-react";
-import { guides } from "@/data/media";
+import { guideReadMinutes, guides } from "@/data/media";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
@@ -45,7 +45,7 @@ export function GuidesPreview() {
               />
             </span>
             <span className="flex flex-1 flex-col p-7 sm:p-9">
-              <ReadTime minutes={featured.readMinutes} />
+              <ReadTime minutes={guideReadMinutes(featured)} />
               <span className="mt-3 block font-display text-[clamp(1.4rem,1.1rem+0.9vw,1.9rem)] font-bold leading-snug text-ink group-hover:text-brand">
                 {featured.title}
               </span>
@@ -61,7 +61,7 @@ export function GuidesPreview() {
                     <Image src={g.image.src} alt="" fill sizes="112px" className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <ReadTime minutes={g.readMinutes} light />
+                    <ReadTime minutes={guideReadMinutes(g)} light />
                     <span className="mt-1.5 block font-display text-[1.18rem] font-bold leading-snug text-white group-hover:text-accent">
                       {g.title}
                     </span>

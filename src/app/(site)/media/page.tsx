@@ -26,13 +26,13 @@ const instagramEmbed = (url: string) => `${url.split("?")[0].replace(/\/?$/, "/"
 /** Hospital and other channels that also publish his videos, linked under the follow cards. */
 const otherChannels = [channels.sunrise, channels.care, channels.volga];
 
-/** YouTube Shorts and the vertical intro video, then the regular (16:9) YouTube videos. */
+/** The regular (16:9) YouTube videos come first (user request, 2026-12-22), then the Shorts and the vertical intro video. */
 const shortVideos = mediaVideos.filter((v) => v.portraitPoster);
 const wideVideos = mediaVideos.filter((v) => !v.portraitPoster);
 
 type FollowCard = { icon: ComponentType<SVGProps<SVGSVGElement> & { strokeWidth?: number }>; title: string; body: string; cta: string; href: string; external: boolean; className: string; ctaClass: string };
 
-// Layout follows the reference media pages: centred title, sticky tabs with counts, a grid of vertical Short cards, then the other videos and follow cards.
+// Layout follows the reference media pages: centred title, sticky tabs with counts, the YouTube videos, then a grid of vertical Short cards and the follow cards.
 export default function MediaPage() {
   const followCards: FollowCard[] = [
     ...(instagramProfile
@@ -70,8 +70,8 @@ export default function MediaPage() {
   ];
 
   const tabs: MediaTab[] = [
-    { id: "shorts", prefix: "YouTube", label: "Shorts", count: shortVideos.length, icon: <Smartphone className="size-4.5" /> },
     ...(wideVideos.length > 0 ? [{ id: "videos", prefix: "YouTube", label: "Videos", count: wideVideos.length, icon: <YouTubeIcon className="size-4.5" /> }] : []),
+    { id: "shorts", prefix: "YouTube", label: "Shorts", count: shortVideos.length, icon: <Smartphone className="size-4.5" /> },
     ...(instagramPosts.length > 0 ? [{ id: "instagram", prefix: "Instagram", label: "Reels", count: instagramPosts.length, icon: <InstagramIcon className="size-4.5" /> }] : []),
     { id: "connect", label: "Stay connected", icon: <Users className="size-4.5" /> },
   ];
@@ -95,7 +95,20 @@ export default function MediaPage() {
 
       <MediaTabs tabs={tabs} />
 
-      <section id="shorts" className="scroll-mt-12 pb-14 pt-8 lg:pb-20 lg:pt-10" aria-labelledby="shorts-title">
+      {wideVideos.length > 0 && (
+        <section id="videos" className="scroll-mt-12 pb-14 pt-8 lg:pb-20 lg:pt-10" aria-labelledby="videos-title">
+          <div className="container-site">
+            <h2 id="videos-title" className="type-h2 text-brand">
+              YouTube Videos
+            </h2>
+            <div className="mt-8">
+              <VideoGrid videos={wideVideos} variant="wide" />
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section id="shorts" className={`scroll-mt-12 pb-14 lg:pb-20 ${wideVideos.length > 0 ? "border-t border-line pt-14 lg:pt-20" : "pt-8 lg:pt-10"}`} aria-labelledby="shorts-title">
         <div className="container-site">
           <h2 id="shorts-title" className="type-h2 text-brand">
             YouTube Shorts
@@ -115,20 +128,6 @@ export default function MediaPage() {
           </div>
         </div>
       </section>
-
-      {wideVideos.length > 0 && (
-        <section id="videos" className="scroll-mt-12 border-t border-line py-14 lg:py-20" aria-labelledby="videos-title">
-          <div className="container-site">
-            <h2 id="videos-title" className="type-h2 text-brand">
-              YouTube Videos
-            </h2>
-            <div className="mt-8">
-              <VideoGrid videos={wideVideos} variant="wide" />
-            </div>
-            <p className="mt-8 text-[0.9rem] text-muted">Videos give general health information and do not replace a consultation.</p>
-          </div>
-        </section>
-      )}
 
       {/* Instagram posts: hidden until confirmed posts are added in src/data/videos.ts */}
       {instagramPosts.length > 0 && (
@@ -168,9 +167,7 @@ export default function MediaPage() {
               const content = (
                 <>
                   <Icon aria-hidden="true" className="pointer-events-none absolute -right-8 -top-8 size-52 text-white/12" strokeWidth={1.25} />
-                  <span className="grid size-13 place-items-center rounded-2xl bg-white text-ink">
-                    <Icon className="size-6" aria-hidden="true" />
-                  </span>
+                  <Icon className="size-11 text-white" aria-hidden="true" strokeWidth={1.75} />
                   <span className="mt-auto block pt-16 font-sans text-[1.7rem] font-bold text-white">{title}</span>
                   <span className="mt-1 block text-[0.95rem] text-white/85">{body}</span>
                   <span className={`mt-6 inline-flex w-fit items-center gap-1.5 rounded-full px-5 py-2.5 font-semibold ${ctaClass}`}>

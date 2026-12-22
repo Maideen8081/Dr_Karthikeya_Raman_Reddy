@@ -3,8 +3,19 @@
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
-/** "In this article" list for the sidebar. Highlights the section that is currently being read. */
-export function ArticleToc({ items }: { items: { id: string; title: string }[] }) {
+/**
+ * "In this article" list for the sidebar. Highlights the section that is currently being read.
+ * `numbered` shows a numbered circle per item; `rule` is a plain list on a vertical line (patient guides).
+ */
+export function ArticleToc({
+  items,
+  title = "In this article",
+  variant = "numbered",
+}: {
+  items: { id: string; title: string }[];
+  title?: string;
+  variant?: "numbered" | "rule";
+}) {
   const [active, setActive] = useState(items[0]?.id);
 
   useEffect(() => {
@@ -31,9 +42,36 @@ export function ArticleToc({ items }: { items: { id: string; title: string }[] }
     };
   }, [items]);
 
+  if (variant === "rule") {
+    return (
+      <nav aria-label={title}>
+        <p className="text-[0.78rem] font-bold uppercase tracking-[0.18em] text-muted">{title}</p>
+        <ol className="mt-4 grid border-l border-line">
+          {items.map((item) => {
+            const isActive = item.id === active;
+            return (
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  aria-current={isActive ? "location" : undefined}
+                  className={cn(
+                    "-ml-px block border-l-2 py-2 pl-4 text-[0.95rem] transition-colors",
+                    isActive ? "border-brand font-semibold text-brand" : "border-transparent text-muted hover:text-ink",
+                  )}
+                >
+                  {item.title}
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+    );
+  }
+
   return (
-    <nav aria-label="In this article">
-      <p className="text-[0.8rem] font-bold uppercase tracking-[0.18em] text-muted">In this article</p>
+    <nav aria-label={title}>
+      <p className="text-[0.8rem] font-bold uppercase tracking-[0.18em] text-muted">{title}</p>
       <ol className="relative mt-5 grid gap-1 before:absolute before:bottom-4 before:left-[0.9rem] before:top-4 before:w-px before:bg-line">
         {items.map((item, i) => {
           const isActive = item.id === active;
